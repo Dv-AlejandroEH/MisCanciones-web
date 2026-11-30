@@ -22,7 +22,7 @@ const structuredData = {
   '@type': 'SoftwareApplication',
   name: app.name,
   applicationCategory: 'MusicApplication',
-  operatingSystem: 'Android, Linux, Web',
+  operatingSystem: 'Android, Windows, Linux, Web',
   description: `${app.description} ${app.valueProposition}`,
   url: app.webUrl,
   downloadUrl: [...new Set([apkUrl, ...Object.values(downloads.files)])],

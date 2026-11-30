@@ -720,6 +720,11 @@ body {
     radial-gradient(circle at 88% 50%, rgba(86, 86, 190, 0.2), transparent 38%),
     linear-gradient(150deg, #1b1b1e, #101011);
 }
+.download-feature-windows {
+  background:
+    radial-gradient(circle at 88% 50%, rgba(64, 156, 255, 0.18), transparent 38%),
+    linear-gradient(150deg, #1b1b1e, #101011);
+}
 .download-feature-copy { position: relative; z-index: 2; }
 .download-feature-badge {
   display: inline-block;

@@ -5,6 +5,9 @@ const androidReleaseBase =
 
 export type DownloadId =
   | 'android'
+  | 'windows-setup'
+  | 'windows-msi'
+  | 'windows-portable'
   | 'appimage'
   | 'deb'
   | 'rpm'
@@ -15,7 +18,7 @@ export type DownloadId =
 
 export interface DownloadOption {
   id: DownloadId;
-  group: 'mobile' | 'linux' | 'web';
+  group: 'mobile' | 'windows' | 'linux' | 'web';
   icon: string;
   titleEs: string;
   titleEn: string;
@@ -46,6 +49,9 @@ export const downloads = {
   checksumUrl: `${androidReleaseBase}SHA256SUMS.txt`,
   files: {
     android: `${androidReleaseBase}MisCanciones-1.0.7-android.apk`,
+    windowsSetup: `${releaseBase}MisCanciones-1.0.7-windows-setup.exe`,
+    windowsMsi: `${releaseBase}MisCanciones-1.0.7-windows-x64.msi`,
+    windowsPortable: `${releaseBase}MisCanciones-1.0.7-windows-portable.zip`,
     appimage: `${releaseBase}MisCanciones-1.0.7-linux-x86_64.AppImage`,
     deb: `${releaseBase}MisCanciones-1.0.7-linux-amd64.deb`,
     rpm: `${releaseBase}MisCanciones-1.0.7-linux-x86_64.rpm`,
@@ -74,6 +80,75 @@ export const downloadOptions: DownloadOption[] = [
     size: '144 MB',
     file: 'MisCanciones-1.0.7-android.apk',
     href: downloads.files.android,
+  },
+  {
+    id: 'windows-setup',
+    group: 'windows',
+    icon: 'windows',
+    titleEs: 'Windows (instalador)',
+    titleEn: 'Windows (installer)',
+    descriptionEs: 'Instalación guiada con accesos directos.',
+    descriptionEn: 'Guided setup with shortcuts.',
+    labelEs: 'Descargar instalador .exe',
+    labelEn: 'Download .exe installer',
+    detailEs: 'Windows · .exe',
+    detailEn: 'Windows · .exe',
+    chipEs: 'Instalador .exe',
+    chipEn: '.exe installer',
+    format: '.exe',
+    size: '88 MB',
+    file: 'MisCanciones-1.0.7-windows-setup.exe',
+    href: downloads.files.windowsSetup,
+    featureTitleEs: 'Instala Mis Canciones en Windows',
+    featureTitleEn: 'Install Mis Canciones on Windows',
+    featureTextEs: 'Abre el .exe, elige la carpeta y listo: la app queda en el menú Inicio y en el escritorio.',
+    featureTextEn: 'Open the .exe, pick a folder and you are done: the app shows up in Start and on the desktop.',
+  },
+  {
+    id: 'windows-msi',
+    group: 'windows',
+    icon: 'windows',
+    titleEs: 'Windows (MSI)',
+    titleEn: 'Windows (MSI)',
+    descriptionEs: 'Paquete para Windows Installer.',
+    descriptionEn: 'Package for Windows Installer.',
+    labelEs: 'Descargar MSI',
+    labelEn: 'Download MSI',
+    detailEs: 'Windows 64 bits · .msi',
+    detailEn: '64-bit Windows · .msi',
+    chipEs: 'Paquete MSI',
+    chipEn: 'MSI package',
+    format: '.msi',
+    size: '93 MB',
+    file: 'MisCanciones-1.0.7-windows-x64.msi',
+    href: downloads.files.windowsMsi,
+    featureTitleEs: 'MSI para equipos gestionados',
+    featureTitleEn: 'MSI for managed devices',
+    featureTextEs: 'Instálalo con doble clic o distribúyelo con tu herramienta de gestión de software.',
+    featureTextEn: 'Install it with a double click or deploy it with your software management tool.',
+  },
+  {
+    id: 'windows-portable',
+    group: 'windows',
+    icon: 'archive',
+    titleEs: 'Windows portable',
+    titleEn: 'Windows portable',
+    descriptionEs: 'Sin instalar: extrae y abre.',
+    descriptionEn: 'No install: extract and open.',
+    labelEs: 'Descargar portable',
+    labelEn: 'Download portable',
+    detailEs: 'Windows portable · .zip',
+    detailEn: 'Portable Windows · .zip',
+    chipEs: 'Portable',
+    chipEn: 'Portable',
+    format: '.zip',
+    size: '94 MB',
+    file: 'MisCanciones-1.0.7-windows-portable.zip',
+    href: downloads.files.windowsPortable,
+    featureTitleEs: 'Windows portable, sin instalar',
+    featureTitleEn: 'Portable Windows, no install needed',
+    featureTextEs: 'Extrae el ZIP y abre mis_canciones.exe. No deja rastros ni necesita permisos de administrador.',
+    featureTextEn: 'Extract the ZIP and open mis_canciones.exe. No traces and no admin rights needed.',
   },
   {
     id: 'deb',

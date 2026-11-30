@@ -2,7 +2,7 @@
 
 Landing de alta impacto visual para **Mis Canciones**, construida con **Astro 7 + Tailwind CSS 4**. La spec original pedía React/Next.js + Framer Motion; se implementa con el stack que ya tiene el proyecto (Astro publica HTML estático y mantiene `http://localhost:4321`) usando animaciones CSS y un único script con `requestAnimationFrame`, sin dependencias extra.
 
-La landing usa el logo real, los colores de la app Flutter, la versión `1.0.7`, carátulas reales de los charts y una sección de descargas con APK, AppImage, `.deb`, `.rpm`, Snap y tarballs. El repositorio de la app es privado y **no se publica ningún enlace a su código fuente**; los binarios se publican en un release espejo de este repo web para que cualquiera pueda descargarlos.
+La landing usa el logo real, los colores de la app Flutter, la versión `1.0.7`, carátulas reales de los charts y una sección de descargas con APK, instalador `.exe`, MSI, portable `.zip` de Windows, AppImage, `.deb`, `.rpm`, Snap y tarballs. El repositorio de la app es privado y **no se publica ningún enlace a su código fuente**; los binarios se publican en un release espejo de este repo web para que cualquiera pueda descargarlos.
 
 ## Estructura
 
@@ -52,7 +52,7 @@ Los colores están en `src/styles/global.css` y replican `lib/core/constants/app
 Los archivos se suben a dos releases con el mismo tag `v1.0.7`:
 
 1. `Dv-AlejandroEH/MisCanciones` (privado): release original de la app.
-2. `Dv-AlejandroEH/MisCanciones-web` (público): espejo con los mismos assets; es el que enlaza la landing.
+2. `Dv-AlejandroEH/MisCanciones-web` (público): espejo con los mismos assets; es el que enlaza la landing. Los builds de Windows se generan en el repo de la app con `flutter build windows --release` y `tool/packaging/windows/build_all.ps1`.
 
 En `src/data/downloads.ts` están centralizados `downloads.files`, `downloads.releaseUrl`, `downloads.checksumUrl` y el catálogo `downloadOptions` con etiquetas, tamaños y comandos. `src/utils/platform.ts` decide qué opción recomendar según el sistema. Si cambia la versión, actualiza ahí el tag y los nombres de archivo: los CTAs de hero, navbar, dock y la sección `#descargas` se alimentan de ese único catálogo. `public/downloads/` queda reservado por si algún día se decide servir los binarios desde el propio Pages.
 
@@ -64,7 +64,7 @@ El `<script>` de `src/layouts/BaseLayout.astro` calcula el estado visual en cada
 - **Hero**: resplandor radial, tres móviles inclinados y desvanecimiento progresivo del texto.
 - **Bento**: revelado al entrar en pantalla, hover con elevación y burbujas flotantes.
 - **Scrollytelling** (`[data-story]`, 480vh): crossfade entre «Tu música vive en mil sitios» y «¿Por qué no juntarlas?», seis tarjetas que vuelan al teléfono con estela, y cierre con el móvil a la izquierda y el texto a la derecha.
-- **Descargas** (`[data-downloads]`): detecta Android, distro Linux (Ubuntu/Debian → `.deb`, Fedora/RHEL → `.rpm`, resto → AppImage) o sin build nativo (Web), y aplica esa recomendación a hero, navbar, dock y footer. En Linux hay chips para corregir la distro manualmente; los comandos de instalación se copian al portapapeles y la elección se recuerda durante la sesión.
+- **Descargas** (`[data-downloads]`): detecta Android, Windows (instalador `.exe`), distro Linux (Ubuntu/Debian → `.deb`, Fedora/RHEL → `.rpm`, resto → AppImage) o sin build nativo (Web), y aplica esa recomendación a hero, navbar, dock y footer. En Linux hay chips para corregir la distro manualmente; los comandos de instalación se copian al portapapeles y la elección se recuerda durante la sesión.
 - **Demo interactiva** (`[data-demo]`): pasos `01/02/03` clicables con recorrido automático al entrar en pantalla; el móvil cambia de contenido y muestra un toast «Cambio aplicado».
 - **Contador** (`[data-counter]`): anima de 0 a 100% al entrar en pantalla.
 - **Selector ES/EN**: intercambia las etiquetas cortas que tengan `data-en`.

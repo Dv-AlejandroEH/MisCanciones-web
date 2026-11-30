@@ -10,8 +10,11 @@ import tuxIcon from '../../assets/tux.svg?url';
 import ubuntuIcon from '../../assets/ubuntu.svg?url';
 
 const apkName = 'MisCanciones-1.0.7-android.apk';
+const setupOption = downloadOptions.find((option) => option.id === 'windows-setup')!;
 const appImageOption = downloadOptions.find((option) => option.id === 'appimage')!;
 const appImageCommand = appImageOption.command ?? '';
+
+const windowsCards = downloadOptions.filter((option) => option.group === 'windows');
 
 const linuxBadges: Partial<Record<DownloadId, string>> = {
   deb: 'apt',
@@ -25,6 +28,7 @@ const recommendChips = linuxCards;
 
 const tabs = [
   { id: 'android', label: 'Android', en: 'Android', icon: 'android' },
+  { id: 'windows', label: 'Windows', en: 'Windows', icon: 'windows' },
   { id: 'linux', label: 'Linux', en: 'Linux', icon: 'linux' },
   { id: 'web', label: 'Web', en: 'Web', icon: 'web' },
 ] as const;
@@ -32,6 +36,8 @@ const tabs = [
 const icons: Record<string, string> = {
   android:
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M8 7 6.5 4.5M16 7l1.5-2.5M9 12h.01M15 12h.01M9 15c1.6 1.2 4.4 1.2 6 0"/></svg>',
+  windows:
+    '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4.6 10.7 3.5v7.4H3V4.6Zm8.9-1.2L21 2v8.9h-9.1V3.4ZM3 12.1h7.7v7.4L3 18.4v-6.3Zm8.9 0H21V21l-9.1-1.3v-7.6Z"/></svg>',
   linux:
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2c-2.8 0-4.3 2.6-4.1 6.2-.2 2.1-1.6 3.6-2.4 5.6-.9 2.3.2 5.5 2.9 6.4.9.3 1.7.1 2.4-.4.7.5 1.5.7 2.4.4 2.7-.9 3.8-4.1 2.9-6.4-.8-2-2.2-3.5-2.4-5.6C16.3 4.6 14.8 2 12 2Z"/><path d="M9.5 13.5h5M10 18c1.2.7 2.8.7 4 0"/></svg>',
   web:
@@ -78,8 +84,8 @@ const copyIcon =
       <div class="max-w-3xl">
         <span class="section-kicker" data-en={`Downloads · v${app.version}`}>Descargas · v{app.version}</span>
         <h2 class="section-title-dark" data-en="Your platform, one click.">Tu plataforma,<br /><span class="text-app-primary-bright">un clic.</span></h2>
-        <p class="downloads-lead" data-en="The same music player for Android, Linux and your browser. Pick a format and download: no account, no card, no subscription.">
-          El mismo reproductor para Android, Linux y tu navegador. Elige tu formato y descarga: sin cuenta, sin tarjeta y sin suscripción.
+        <p class="downloads-lead" data-en="The same music player for Android, Windows, Linux and your browser. Pick a format and download: no account, no card, no subscription.">
+          El mismo reproductor para Android, Windows, Linux y tu navegador. Elige tu formato y descarga: sin cuenta, sin tarjeta y sin suscripción.
         </p>
       </div>
 
@@ -146,6 +152,94 @@ const copyIcon =
               <span class="download-art-file">{apkName}</span>
             </div>
           </article>
+
+          <div class="download-alt-row">
+            <span data-en="Looking for another platform?">¿Buscas otra plataforma?</span>
+            <button type="button" data-download-jump="windows"><span data-en="Download for Windows">Descargar para Windows</span> →</button>
+            <button type="button" data-download-jump="linux"><span data-en="Download for Linux">Descargar para Linux</span> →</button>
+            <a href={app.webUrl} target="_blank" rel="noopener"><span data-en="Open web app">Abrir app web</span> →</a>
+          </div>
+        </div>
+
+        <!-- Windows -->
+        <div
+          class="download-panel"
+          id="download-panel-windows"
+          data-download-panel="windows"
+          role="tabpanel"
+          hidden
+        >
+          <div class="download-recommend-row">
+            <span class="download-recommend-title" data-en="Choose your format">Elige tu formato</span>
+            <div class="download-chips" role="group" aria-label="Formato Windows / Windows format">
+              {
+                windowsCards.map((chip) => (
+                  <button type="button" class="download-chip" data-recommend={chip.id} aria-pressed="false">
+                    <span class="download-chip-icon" set:html={iconHtml(chip.icon)}></span>
+                    <span data-en={chip.chipEn}>{chip.chipEs}</span>
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <article class="download-feature download-feature-windows">
+            <div class="download-feature-copy">
+              <span class="download-feature-badge" data-en="Recommended for Windows">Recomendado para Windows</span>
+              <h3 data-en={setupOption.featureTitleEn}>{setupOption.featureTitleEs}</h3>
+              <p data-en={setupOption.featureTextEn}>{setupOption.featureTextEs}</p>
+              <div class="download-actions">
+                <a href={setupOption.href} download={setupOption.file} class="cta-pill download-primary">
+                  <span aria-hidden="true">↓</span><span data-en="Download .exe installer · 88 MB">Descargar instalador .exe · 88 MB</span>
+                </a>
+                <a href={downloads.checksumUrl} target="_blank" rel="noopener" class="download-secondary">
+                  <span data-en="Verify SHA-256">Verificar SHA-256</span><span aria-hidden="true">↗</span>
+                </a>
+              </div>
+              <ul class="download-checks">
+                <li data-en="Windows 10 and 11, 64-bit">Windows 10 y 11 de 64 bits</li>
+                <li data-en="No account or subscription needed">Sin cuenta ni suscripción</li>
+                <li data-en="Removable from Windows settings">Desinstalable desde Windows</li>
+              </ul>
+            </div>
+            <div class="download-feature-art download-art-windows" aria-hidden="true">
+              <div class="download-art-orbit"></div>
+              <span class="download-art-icon" set:html={iconHtml('windows')}></span>
+              <span class="download-art-file">MisCanciones-1.0.7-windows-setup.exe</span>
+            </div>
+          </article>
+
+          <div class="download-section-label">
+            <span data-en="Or pick another format">O elige otro formato</span>
+            <span class="download-section-line" aria-hidden="true"></span>
+            <span class="download-section-count">{windowsCards.length} <span data-en="formats">formatos</span></span>
+          </div>
+
+          <div class="download-grid">
+            {
+              windowsCards.map((card) => (
+                <article class="download-card" data-download-card={card.id}>
+                  <div class="download-card-head">
+                    <span class="download-card-icon" set:html={iconHtml(card.icon)} />
+                    <span class="download-card-recommended" data-recommended-badge data-es="Recomendado" data-en="Recommended">Recomendado</span>
+                    <span class="download-card-badge">{card.format}</span>
+                  </div>
+                  <h3 data-en={card.titleEn}>{card.titleEs}</h3>
+                  <p data-en={card.descriptionEn}>{card.descriptionEs}</p>
+                  <span class="download-card-file">{card.file}</span>
+                  <div class="download-card-meta">
+                    <span class="download-card-format">{card.format}</span>
+                    <span>{card.size}</span>
+                  </div>
+                  <div class="download-card-actions">
+                    <a href={card.href} download={card.file} class="download-card-button">
+                      <span data-en="Download">Descargar</span><span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
 
           <div class="download-alt-row">
             <span data-en="Looking for another platform?">¿Buscas otra plataforma?</span>
@@ -284,7 +378,7 @@ const copyIcon =
     <p class="downloads-footnote" data-reveal>
       <span data-en="All files are free and verified with SHA-256.">Todos los archivos son gratuitos y están verificados con SHA-256.</span>
       <a href={downloads.checksumUrl} target="_blank" rel="noopener"><span data-en="Download checksums">Descargar checksums</span> ↗</a>
-      <span data-en="Windows, macOS, iOS and Flatpak builds are not included in v1.0.7.">Las versiones Windows, macOS, iOS y Flatpak no están incluidas en v1.0.7.</span>
+      <span data-en="macOS, iOS and Flatpak builds are not included in v1.0.7.">Las versiones macOS, iOS y Flatpak no están incluidas en v1.0.7.</span>
     </p>
   </div>
 </section>

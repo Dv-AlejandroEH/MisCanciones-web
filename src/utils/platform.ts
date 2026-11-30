@@ -21,7 +21,7 @@ export function detectEnvironment(userAgent: string, platformHint = ''): Platfor
   // El UA explícito manda sobre Client Hints: en navegadores headless o con
   // UA falso, platform puede decir "Linux" aunque el UA diga Windows/macOS.
   if (/windows|win32|win64/i.test(userAgent) || /windows/i.test(platformHint)) {
-    return { os: 'windows', distro: null, recommendation: 'web' };
+    return { os: 'windows', distro: null, recommendation: 'windows-setup' };
   }
 
   if (/iphone|ipad|ipod|macintosh|mac os x/i.test(userAgent) || /mac/i.test(platformHint)) {

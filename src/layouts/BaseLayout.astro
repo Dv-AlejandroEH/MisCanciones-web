@@ -293,9 +293,10 @@ const siteName = app.name;
           : environment.recommendation;
 
       const localized = (es: string, en: string) => (root.lang === 'en' ? en : es);
-      const tabFor = (id: DownloadId): 'android' | 'linux' | 'web' => {
+      const tabFor = (id: DownloadId): 'android' | 'windows' | 'linux' | 'web' => {
         if (id === 'android') return 'android';
         if (id === 'web') return 'web';
+        if (findDownload(id).group === 'windows') return 'windows';
         return 'linux';
       };
       const setLabel = (element: HTMLElement | null, es: string, en: string) => {
@@ -386,6 +387,9 @@ const siteName = app.name;
           if (environment.os === 'android') {
             es = 'Android detectado · APK';
             en = 'Android detected · APK';
+          } else if (environment.os === 'windows') {
+            es = 'Windows detectado · instalador .exe';
+            en = 'Windows detected · .exe installer';
           } else if (environment.distro === 'Ubuntu' || environment.distro === 'Debian') {
             es = `${environment.distro} detectado · paquete .deb`;
             en = `${environment.distro} detected · .deb package`;
@@ -427,6 +431,7 @@ const siteName = app.name;
             activateDownload(tabId);
             if (tabId === 'android') applyRecommendation('android');
             else if (tabId === 'web') applyRecommendation('web');
+            else if (tabId === 'windows') applyRecommendation('windows-setup');
             else if (findDownload(recommendedId).group !== 'linux') {
               applyRecommendation('appimage');
             }
@@ -436,7 +441,15 @@ const siteName = app.name;
           jump.addEventListener('click', () => {
             const tabId = jump.dataset.downloadJump ?? 'android';
             activateDownload(tabId);
-            applyRecommendation(tabId === 'android' ? 'android' : tabId === 'web' ? 'web' : 'appimage');
+            applyRecommendation(
+              tabId === 'android'
+                ? 'android'
+                : tabId === 'web'
+                  ? 'web'
+                  : tabId === 'windows'
+                    ? 'windows-setup'
+                    : 'appimage',
+            );
             downloadRoot.scrollIntoView({
               behavior: reduceMotion ? 'auto' : 'smooth',
               block: 'start',
