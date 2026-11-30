@@ -1,7 +1,7 @@
 const releaseBase =
-  'https://github.com/Dv-AlejandroEH/MisCanciones-web/releases/download/v1.0.0/';
+  'https://github.com/Dv-AlejandroEH/MisCanciones-web/releases/download/v1.0.7/';
 const androidReleaseBase =
-  'https://github.com/Dv-AlejandroEH/MisCanciones-web/releases/download/v1.0.6/';
+  'https://github.com/Dv-AlejandroEH/MisCanciones-web/releases/download/v1.0.7/';
 
 export type DownloadId =
   | 'android'
@@ -40,18 +40,18 @@ export interface DownloadOption {
 }
 
 export const downloads = {
-  version: '1.0.6',
-  tag: 'v1.0.6',
-  releaseUrl: 'https://github.com/Dv-AlejandroEH/MisCanciones-web/releases/tag/v1.0.6',
+  version: '1.0.7',
+  tag: 'v1.0.7',
+  releaseUrl: 'https://github.com/Dv-AlejandroEH/MisCanciones-web/releases/tag/v1.0.7',
   checksumUrl: `${androidReleaseBase}SHA256SUMS.txt`,
   files: {
-    android: `${androidReleaseBase}MisCanciones-1.0.6-android.apk`,
-    appimage: `${releaseBase}MisCanciones-1.0.0-linux-x86_64.AppImage`,
-    deb: `${releaseBase}MisCanciones-1.0.0-linux-amd64.deb`,
-    rpm: `${releaseBase}MisCanciones-1.0.0-linux-x86_64.rpm`,
-    snap: `${releaseBase}MisCanciones-1.0.0-linux-amd64.snap`,
-    portable: `${releaseBase}MisCanciones-1.0.0-linux-portable.tar.gz`,
-    all: `${releaseBase}MisCanciones-1.0.0-linux-all.tar.gz`,
+    android: `${androidReleaseBase}MisCanciones-1.0.7-android.apk`,
+    appimage: `${releaseBase}MisCanciones-1.0.7-linux-x86_64.AppImage`,
+    deb: `${releaseBase}MisCanciones-1.0.7-linux-amd64.deb`,
+    rpm: `${releaseBase}MisCanciones-1.0.7-linux-x86_64.rpm`,
+    snap: `${releaseBase}MisCanciones-1.0.7-linux-amd64.snap`,
+    portable: `${releaseBase}MisCanciones-1.0.7-linux-portable.tar.gz`,
+    all: `${releaseBase}MisCanciones-1.0.7-linux-all.tar.gz`,
   },
 } as const;
 
@@ -71,8 +71,8 @@ export const downloadOptions: DownloadOption[] = [
     chipEs: 'Android',
     chipEn: 'Android',
     format: 'APK',
-    size: '138 MB',
-    file: 'MisCanciones-1.0.6-android.apk',
+    size: '144 MB',
+    file: 'MisCanciones-1.0.7-android.apk',
     href: downloads.files.android,
   },
   {
@@ -91,9 +91,9 @@ export const downloadOptions: DownloadOption[] = [
     chipEn: 'Ubuntu / Debian',
     format: '.deb',
     size: '77 MB',
-    file: 'MisCanciones-1.0.0-linux-amd64.deb',
+    file: 'MisCanciones-1.0.7-linux-amd64.deb',
     href: downloads.files.deb,
-    command: 'sudo apt install ./MisCanciones-1.0.0-linux-amd64.deb',
+    command: 'sudo apt install ./MisCanciones-1.0.7-linux-amd64.deb',
     featureTitleEs: 'Instalador nativo para Ubuntu y Debian',
     featureTitleEn: 'Native installer for Ubuntu and Debian',
     featureTextEs: 'Abre el .deb o instálalo con apt. Ideal si quieres que aparezca en tu menú de aplicaciones.',
@@ -115,9 +115,9 @@ export const downloadOptions: DownloadOption[] = [
     chipEn: 'Fedora / RHEL',
     format: '.rpm',
     size: '77 MB',
-    file: 'MisCanciones-1.0.0-linux-x86_64.rpm',
+    file: 'MisCanciones-1.0.7-linux-x86_64.rpm',
     href: downloads.files.rpm,
-    command: 'sudo dnf install ./MisCanciones-1.0.0-linux-x86_64.rpm',
+    command: 'sudo dnf install ./MisCanciones-1.0.7-linux-x86_64.rpm',
     featureTitleEs: 'Paquete RPM para Fedora y RHEL',
     featureTitleEn: 'RPM package for Fedora and RHEL',
     featureTextEs: 'Instálalo con dnf para integrarlo en tu escritorio y recibir actualizaciones del sistema.',
@@ -139,9 +139,9 @@ export const downloadOptions: DownloadOption[] = [
     chipEn: 'Snap',
     format: '.snap',
     size: '78 MB',
-    file: 'MisCanciones-1.0.0-linux-amd64.snap',
+    file: 'MisCanciones-1.0.7-linux-amd64.snap',
     href: downloads.files.snap,
-    command: 'sudo snap install ./MisCanciones-1.0.0-linux-amd64.snap --dangerous',
+    command: 'sudo snap install ./MisCanciones-1.0.7-linux-amd64.snap --dangerous',
     featureTitleEs: 'Snap para cualquier distro con snapd',
     featureTitleEn: 'Snap for any distro with snapd',
     featureTextEs: 'Una instalación aislada y fácil de desinstalar, siempre que tu distro tenga snapd.',
@@ -163,9 +163,9 @@ export const downloadOptions: DownloadOption[] = [
     chipEn: 'Other distro',
     format: 'AppImage',
     size: '80 MB',
-    file: 'MisCanciones-1.0.0-linux-x86_64.AppImage',
+    file: 'MisCanciones-1.0.7-linux-x86_64.AppImage',
     href: downloads.files.appimage,
-    command: 'chmod +x MisCanciones-1.0.0-linux-x86_64.AppImage && ./MisCanciones-1.0.0-linux-x86_64.AppImage --appimage-extract-and-run',
+    command: 'chmod +x MisCanciones-1.0.7-linux-x86_64.AppImage && ./MisCanciones-1.0.7-linux-x86_64.AppImage --appimage-extract-and-run',
     featureTitleEs: 'AppImage: un archivo, cualquier distro',
     featureTitleEn: 'AppImage: one file, any distro',
     featureTextEs: 'Sin permisos de root y sin necesidad de libfuse2: extrae y ejecuta. ¿Prefieres un paquete nativo? Elige tu distro arriba.',
@@ -187,9 +187,9 @@ export const downloadOptions: DownloadOption[] = [
     chipEn: 'Portable',
     format: '.tar.gz',
     size: '80 MB',
-    file: 'MisCanciones-1.0.0-linux-portable.tar.gz',
+    file: 'MisCanciones-1.0.7-linux-portable.tar.gz',
     href: downloads.files.portable,
-    command: 'tar -xzf MisCanciones-1.0.0-linux-portable.tar.gz && cd miscanciones-1.0.0-portable && ./install.sh',
+    command: 'tar -xzf MisCanciones-1.0.7-linux-portable.tar.gz && cd miscanciones-1.0.7-portable && ./install.sh',
     featureTitleEs: 'Linux portable, sin instalar',
     featureTitleEn: 'Portable Linux, no install needed',
     featureTextEs: 'Extrae el archivo y abre la app desde la carpeta. Perfecto para probarla sin tocar el sistema.',
@@ -211,9 +211,9 @@ export const downloadOptions: DownloadOption[] = [
     chipEn: 'All',
     format: '.tar.gz',
     size: '390 MB',
-    file: 'MisCanciones-1.0.0-linux-all.tar.gz',
+    file: 'MisCanciones-1.0.7-linux-all.tar.gz',
     href: downloads.files.all,
-    command: 'tar -xzf MisCanciones-1.0.0-linux-all.tar.gz',
+    command: 'tar -xzf MisCanciones-1.0.7-linux-all.tar.gz',
     featureTitleEs: 'Todos los formatos Linux en un solo archivo',
     featureTitleEn: 'Every Linux format in one file',
     featureTextEs: 'Incluye AppImage, .deb, .rpm, Snap, versión portable y sus checksums.',
