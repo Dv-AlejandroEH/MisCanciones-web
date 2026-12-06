@@ -2,7 +2,7 @@
 
 Landing de alta impacto visual para **Mis Canciones**, construida con **Astro 7 + Tailwind CSS 4**. La spec original pedía React/Next.js + Framer Motion; se implementa con el stack que ya tiene el proyecto (Astro publica HTML estático y mantiene `http://localhost:4321`) usando animaciones CSS y un único script con `requestAnimationFrame`, sin dependencias extra.
 
-La landing usa el logo real, los colores de la app Flutter, la versión `1.0.7`, carátulas reales de los charts y una sección de descargas con APK, instalador `.exe`, MSI, portable `.zip` de Windows, AppImage, `.deb`, `.rpm`, Snap y tarballs. El repositorio de la app es privado y **no se publica ningún enlace a su código fuente**; los binarios se publican en un release espejo de este repo web para que cualquiera pueda descargarlos.
+La landing usa el logo real, los colores de la app Flutter, la versión `1.1.0`, carátulas reales de los charts y una sección de descargas con APK, instalador `.exe`, MSI, portable `.zip` de Windows, AppImage, `.deb`, `.rpm`, Snap y tarballs. El repositorio de la app es privado y **no se publica ningún enlace a su código fuente**; los binarios se publican en un release espejo de este repo web para que cualquiera pueda descargarlos.
 
 ## Estructura
 
@@ -41,7 +41,7 @@ Los valores compartidos viven en `src/data/app.ts`:
 | --- | --- |
 | `name`, `version`, `description` | `pubspec.yaml` |
 | `webUrl` | `.github/workflows/deploy-pages.yml` / README de la app |
-| `downloads`, `apkUrl` | Release espejo `v1.0.7` de este repo (APK y paquetes Linux) |
+| `downloads`, `apkUrl` | Release espejo `v1.1.0` de este repo (Android/Windows; Linux en `v1.0.8`) |
 | `tagline`, `valueProposition`, `proof` | Textos de marketing de la landing |
 | `community` | Enlaces a Discord/Telegram/Roadmap; vacíos = «próximamente» |
 
@@ -49,7 +49,7 @@ Los colores están en `src/styles/global.css` y replican `lib/core/constants/app
 
 ## Publicar las descargas
 
-Los archivos se suben a dos releases con el mismo tag `v1.0.7`:
+Los archivos se suben a dos releases con el mismo tag `v1.1.0`:
 
 1. `Dv-AlejandroEH/MisCanciones` (privado): release original de la app.
 2. `Dv-AlejandroEH/MisCanciones-web` (público): espejo con los mismos assets; es el que enlaza la landing. Los builds de Windows se generan en el repo de la app con `flutter build windows --release` y `tool/packaging/windows/build_all.ps1`.

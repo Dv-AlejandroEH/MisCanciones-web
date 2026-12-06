@@ -9,7 +9,7 @@ import targzIcon from '../../assets/targz.svg?url';
 import tuxIcon from '../../assets/tux.svg?url';
 import ubuntuIcon from '../../assets/ubuntu.svg?url';
 
-const apkName = 'MisCanciones-1.0.7-android.apk';
+const apkName = 'MisCanciones-1.1.0-android.apk';
 const setupOption = downloadOptions.find((option) => option.id === 'windows-setup')!;
 const appImageOption = downloadOptions.find((option) => option.id === 'appimage')!;
 const appImageCommand = appImageOption.command ?? '';
@@ -134,7 +134,7 @@ const copyIcon =
               </p>
               <div class="download-actions">
                 <a href={downloads.files.android} download="MisCanciones.apk" class="cta-pill download-primary">
-                  <span aria-hidden="true">↓</span><span data-en="Download APK · 144 MB">Descargar APK · 144 MB</span>
+                  <span aria-hidden="true">↓</span><span data-en="Download APK · 146 MB">Descargar APK · 146 MB</span>
                 </a>
                 <a href={downloads.checksumUrl} target="_blank" rel="noopener" class="download-secondary">
                   <span data-en="Verify SHA-256">Verificar SHA-256</span><span aria-hidden="true">↗</span>
@@ -205,7 +205,7 @@ const copyIcon =
             <div class="download-feature-art download-art-windows" aria-hidden="true">
               <div class="download-art-orbit"></div>
               <span class="download-art-icon" set:html={iconHtml('windows')}></span>
-              <span class="download-art-file">MisCanciones-1.0.7-windows-setup.exe</span>
+              <span class="download-art-file">{setupOption.file}</span>
             </div>
           </article>
 
@@ -378,7 +378,7 @@ const copyIcon =
     <p class="downloads-footnote" data-reveal>
       <span data-en="All files are free and verified with SHA-256.">Todos los archivos son gratuitos y están verificados con SHA-256.</span>
       <a href={downloads.checksumUrl} target="_blank" rel="noopener"><span data-en="Download checksums">Descargar checksums</span> ↗</a>
-      <span data-en="macOS, iOS and Flatpak builds are not included in v1.0.7.">Las versiones macOS, iOS y Flatpak no están incluidas en v1.0.7.</span>
+      <span data-en={`macOS, iOS and Flatpak builds are not included in v${app.version}.`}>Las versiones macOS, iOS y Flatpak no están incluidas en v{app.version}.</span>
     </p>
   </div>
 </section>
