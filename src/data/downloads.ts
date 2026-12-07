@@ -1,7 +1,7 @@
 const releaseBase =
-  'https://github.com/Dv-AlejandroEH/MisCanciones-web/releases/download/v1.1.0/';
+  'https://github.com/Dv-AlejandroEH/MisCanciones-web/releases/download/v1.1.1/';
 const androidReleaseBase =
-  'https://github.com/Dv-AlejandroEH/MisCanciones-web/releases/download/v1.1.0/';
+  'https://github.com/Dv-AlejandroEH/MisCanciones-web/releases/download/v1.1.1/';
 const linuxReleaseBase =
   'https://github.com/Dv-AlejandroEH/MisCanciones-web/releases/download/v1.0.8/';
 
@@ -45,15 +45,15 @@ export interface DownloadOption {
 }
 
 export const downloads = {
-  version: '1.1.0',
-  tag: 'v1.1.0',
-  releaseUrl: 'https://github.com/Dv-AlejandroEH/MisCanciones-web/releases/tag/v1.1.0',
+  version: '1.1.1',
+  tag: 'v1.1.1',
+  releaseUrl: 'https://github.com/Dv-AlejandroEH/MisCanciones-web/releases/tag/v1.1.1',
   checksumUrl: `${androidReleaseBase}SHA256SUMS.txt`,
   files: {
-    android: `${androidReleaseBase}MisCanciones-1.1.0-android.apk`,
-    windowsSetup: `${releaseBase}MisCanciones-1.1.0-windows-setup.exe`,
-    windowsMsi: `${releaseBase}MisCanciones-1.1.0-windows-x64.msi`,
-    windowsPortable: `${releaseBase}MisCanciones-1.1.0-windows-portable.zip`,
+    android: `${androidReleaseBase}MisCanciones-1.1.1-android.apk`,
+    windowsSetup: `${releaseBase}MisCanciones-1.1.1-windows-setup.exe`,
+    windowsMsi: `${releaseBase}MisCanciones-1.1.1-windows-x64.msi`,
+    windowsPortable: `${releaseBase}MisCanciones-1.1.1-windows-portable.zip`,
     appimage: `${linuxReleaseBase}MisCanciones-1.0.8-linux-x86_64.AppImage`,
     deb: `${linuxReleaseBase}MisCanciones-1.0.8-linux-amd64.deb`,
     rpm: `${linuxReleaseBase}MisCanciones-1.0.8-linux-x86_64.rpm`,
@@ -80,7 +80,7 @@ export const downloadOptions: DownloadOption[] = [
     chipEn: 'Android',
     format: 'APK',
     size: '146 MB',
-    file: 'MisCanciones-1.1.0-android.apk',
+    file: 'MisCanciones-1.1.1-android.apk',
     href: downloads.files.android,
   },
   {
@@ -99,7 +99,7 @@ export const downloadOptions: DownloadOption[] = [
     chipEn: '.exe installer',
     format: '.exe',
     size: '88 MB',
-    file: 'MisCanciones-1.1.0-windows-setup.exe',
+    file: 'MisCanciones-1.1.1-windows-setup.exe',
     href: downloads.files.windowsSetup,
     featureTitleEs: 'Instala Mis Canciones en Windows',
     featureTitleEn: 'Install Mis Canciones on Windows',
@@ -122,7 +122,7 @@ export const downloadOptions: DownloadOption[] = [
     chipEn: 'MSI package',
     format: '.msi',
     size: '93 MB',
-    file: 'MisCanciones-1.1.0-windows-x64.msi',
+    file: 'MisCanciones-1.1.1-windows-x64.msi',
     href: downloads.files.windowsMsi,
     featureTitleEs: 'MSI para equipos gestionados',
     featureTitleEn: 'MSI for managed devices',
@@ -145,7 +145,7 @@ export const downloadOptions: DownloadOption[] = [
     chipEn: 'Portable',
     format: '.zip',
     size: '94 MB',
-    file: 'MisCanciones-1.1.0-windows-portable.zip',
+    file: 'MisCanciones-1.1.1-windows-portable.zip',
     href: downloads.files.windowsPortable,
     featureTitleEs: 'Windows portable, sin instalar',
     featureTitleEn: 'Portable Windows, no install needed',
