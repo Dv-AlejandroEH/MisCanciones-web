@@ -20,6 +20,7 @@ const linuxBadges: Partial<Record<DownloadId, string>> = {
   deb: 'apt',
   rpm: 'dnf',
   snap: 'snapd',
+  flatpak: 'Flatpak',
   portable: '',
   all: 'todo en uno',
 };
@@ -378,7 +379,8 @@ const copyIcon =
     <p class="downloads-footnote" data-reveal>
       <span data-en="All files are free and verified with SHA-256.">Todos los archivos son gratuitos y están verificados con SHA-256.</span>
       <a href={downloads.checksumUrl} target="_blank" rel="noopener"><span data-en="Download checksums">Descargar checksums</span> ↗</a>
-      <span data-en={`macOS, iOS and Flatpak builds are not included in v${app.version}.`}>Las versiones macOS, iOS y Flatpak no están incluidas en v{app.version}.</span>
+      <a href={downloads.linuxChecksumUrl} target="_blank" rel="noopener"><span data-en="Linux SHA-256 checksums">Checksums SHA-256 de Linux</span> ↗</a>
+      <span data-en={`macOS and iOS builds are not included in v${app.version}.`}>Las versiones macOS e iOS no están incluidas en v{app.version}.</span>
     </p>
   </div>
 </section>
