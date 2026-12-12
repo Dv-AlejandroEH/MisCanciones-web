@@ -6,7 +6,7 @@ const links = [
   { href: '#caracteristicas', label: 'Características', en: 'Features' },
   { href: '#descargas', label: 'Descargas', en: 'Downloads' },
   { href: '#como-funciona', label: 'Cómo funciona', en: 'How it works' },
-  { href: '#personalizacion', label: 'Personalización', en: 'Personalization' },
+  { href: '#personalizacion', label: 'Demo en vivo', en: 'Live demo' },
   { href: '#comunidad', label: 'Comunidad', en: 'Community' },
   { href: '#roadmap', label: 'Roadmap', en: 'Roadmap' },
 ];
@@ -39,8 +39,9 @@ const links = [
       <a
         href={appHref(app.apkUrl)}
         download="MisCanciones.apk"
-        class="cta-pill hidden sm:inline-flex"
+        class="cta-pill hidden sm:inline-flex shine"
         data-smart-download
+        data-magnetic
       >
         <span data-smart-icon aria-hidden="true">↓</span>
         <span data-smart-label data-en="Download APK" data-es="Descargar APK">Descargar APK</span>

@@ -66,6 +66,12 @@ const siteName = app.name;
         <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
       )
     }
+    <script is:inline>
+      // Marca de movimiento: la CSS solo anima si JS corre y el usuario no pide reducir el movimiento.
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion');
+      }
+    </script>
   </head>
   <body>
     <div class="scroll-progress" aria-hidden="true"></div>
@@ -78,31 +84,107 @@ const siteName = app.name;
       const root = document.documentElement;
       const clamp = (value: number) => Math.min(1, Math.max(0, value));
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const compact = window.matchMedia('(max-width: 760px)');
 
       const nav = document.querySelector<HTMLElement>('[data-nav]');
       const dock = document.querySelector<HTMLElement>('[data-dock]');
       const hero = document.querySelector<HTMLElement>('[data-hero]');
       const heroCopy = document.querySelector<HTMLElement>('[data-hero-copy]');
       const story = document.querySelector<HTMLElement>('[data-story]');
-      const storyLines = Array.from(
-        story?.querySelectorAll<HTMLElement>('[data-story-line]') ?? [],
+      const storyCards = Array.from(
+        story?.querySelectorAll<HTMLElement>('[data-story-card]') ?? [],
       );
-      const storyPhone = story?.querySelector<HTMLElement>('[data-story-phone]');
-      const storyFinal = story?.querySelector<HTMLElement>('[data-story-final]');
+      const storyScreens = Array.from(
+        story?.querySelectorAll<HTMLElement>('[data-story-screen]') ?? [],
+      );
       const storySources = Array.from(
         story?.querySelectorAll<HTMLElement>('[data-source]') ?? [],
       );
+      const storyPhone = story?.querySelector<HTMLElement>('[data-story-phone]');
+      const storyHalo = story?.querySelector<HTMLElement>('[data-story-halo]');
       const storySteps = Array.from(
         story?.querySelectorAll<HTMLElement>('.story-steps i') ?? [],
       );
 
+      // Parallax: cada elemento guarda su desplazamiento actual para poder medir
+      // su posición real sin que la propia traslación se auto-alimente.
+      const parallaxItems = Array.from(
+        document.querySelectorAll<HTMLElement>('[data-parallax]'),
+      ).map((element) => ({
+        element,
+        speed: Number(element.dataset.parallax ?? 0),
+        offset: 0,
+      }));
+
       let queued = false;
+
+      // Narrativa: `p` va de 0 a 1 mientras la sección atraviesa la pantalla y
+      // decide cuánto pesa cada tarjeta y cada pantalla del móvil.
+      const updateStory = (rect: DOMRect, viewport: number) => {
+        if (storyCards.length < 2) return;
+        const travel = Math.max(1, rect.height - viewport);
+        const position = clamp(-rect.top / travel) * (storyCards.length - 1);
+
+        // Cada tarjeta se muestra en su paso, sale antes de la mitad del cambio y
+        // la siguiente entra después: nunca se solapan dos titulares.
+        const FADE = 0.3;
+        const visibility = (index: number) => {
+          const local = position - (index - 0.5);
+          const entering = clamp(local / FADE);
+          const leaving =
+            index === storyCards.length - 1 ? 1 : 1 - clamp((local - (1 - FADE)) / FADE);
+          return Math.min(entering, leaving);
+        };
+
+        storyCards.forEach((card, index) => {
+          const opacity = visibility(index);
+          card.style.setProperty('--op', opacity.toFixed(3));
+          card.style.setProperty('--dy', ((1 - opacity) * 44 * (position < index ? 1 : -1)).toFixed(1));
+          // Solo la tarjeta visible recibe el foco del teclado.
+          card.inert = opacity < 0.5;
+        });
+
+        storyScreens.forEach((screen, index) => {
+          const opacity = visibility(index);
+          screen.style.setProperty('--op', opacity.toFixed(3));
+          screen.style.setProperty('--dy', ((1 - opacity) * 22 * (position < index ? 1 : -1)).toFixed(1));
+          screen.style.setProperty('--zoom', (1 - opacity).toFixed(3));
+        });
+
+        const scattered = 1 - clamp((position - 0.2) / 0.3);
+        storySources.forEach((source, index) => {
+          source.style.setProperty('--src-op', scattered.toFixed(3));
+          source.style.setProperty('--drift', `${(-position * (50 + (index % 3) * 26)).toFixed(1)}px`);
+        });
+
+        storyPhone?.style.setProperty('--p', clamp(-rect.top / travel).toFixed(4));
+        storyHalo?.style.setProperty('--py', ((clamp(-rect.top / travel) - 0.5) * -120).toFixed(1));
+        storySteps.forEach((item, index) => {
+          item.style.setProperty('--fill', clamp(position - index + 1).toFixed(3));
+        });
+      };
 
       const updateScroll = () => {
         const viewport = window.innerHeight || 1;
         const scrollY = window.scrollY;
         const maxScroll = root.scrollHeight - viewport;
 
+        // Lecturas: se miden todas las posiciones antes de escribir ningún estilo.
+        const heroRect = hero?.getBoundingClientRect();
+        const storyRect = story?.getBoundingClientRect();
+        const parallaxReads =
+          reduceMotion || compact.matches
+            ? []
+            : parallaxItems.map((item) => {
+                const rect = item.element.getBoundingClientRect();
+                return {
+                  item,
+                  center: rect.top + rect.height / 2 - item.offset,
+                };
+              });
+
+        // Escrituras: solo variables CSS que alimentan transform y opacity.
         root.style.setProperty(
           '--page-progress',
           (maxScroll > 0 ? clamp(scrollY / maxScroll) : 0).toFixed(4),
@@ -110,53 +192,24 @@ const siteName = app.name;
 
         nav?.classList.toggle('is-scrolled', scrollY > 24);
 
-        if (dock && hero) {
-          const rect = hero.getBoundingClientRect();
-          dock.classList.toggle('is-visible', rect.bottom < viewport * 0.42);
+        if (dock && heroRect) {
+          dock.classList.toggle('is-visible', heroRect.bottom < viewport * 0.42);
         }
 
-        if (!reduceMotion && hero && heroCopy) {
-          const rect = hero.getBoundingClientRect();
-          const progress = clamp(1 - Math.max(0, -rect.top) / ((rect.height || viewport) * 0.8));
+        if (!reduceMotion && heroCopy && heroRect) {
+          const progress = clamp(1 - Math.max(0, -heroRect.top) / ((heroRect.height || viewport) * 0.8));
           heroCopy.style.setProperty('--hero-fade', progress.toFixed(3));
         }
 
-        if (!reduceMotion && story) {
-          const rect = story.getBoundingClientRect();
-          const travel = Math.max(1, rect.height - viewport);
-          const p = clamp(-rect.top / travel);
-          const stageWidth = story.clientWidth || window.innerWidth;
-
-          // 1 → 2: crossfade entre las dos preguntas.
-          const lineA = storyLines.find((line) => line.dataset.storyLine === 'a');
-          const lineB = storyLines.find((line) => line.dataset.storyLine === 'b');
-          lineA?.style.setProperty('--line-op', clamp(1 - p / 0.17).toFixed(3));
-          lineB?.style.setProperty(
-            '--line-op',
-            (clamp((p - 0.1) / 0.12) * clamp(1 - (p - 0.48) / 0.12)).toFixed(3),
-          );
-
-          // 3: las fuentes vuelan hacia el teléfono con estela luminosa.
-          const fly = clamp((p - 0.28) / 0.32);
-          storySources.forEach((source) => {
-            source.style.setProperty('--fly', (1 - fly).toFixed(3));
-            source.style.setProperty('--source-op', Math.max(0, 1 - fly * 1.12).toFixed(3));
-          });
-
-          if (storyPhone) {
-            const appear = clamp((p - 0.16) / 0.16);
-            const shift = clamp((p - 0.58) / 0.2);
-            storyPhone.style.setProperty('--phone-op', appear.toFixed(3));
-            storyPhone.style.setProperty('--phone-s', (0.88 + 0.12 * appear).toFixed(3));
-            storyPhone.style.setProperty('--phone-x', `${Math.round(-stageWidth * 0.2 * shift)}px`);
-          }
-
-          // 4: el teléfono a la izquierda, el cierre a la derecha.
-          storyFinal?.style.setProperty('--final-op', clamp((p - 0.62) / 0.16).toFixed(3));
-
-          const step = p < 0.16 ? 0 : p < 0.3 ? 1 : p < 0.62 ? 2 : 3;
-          storySteps.forEach((item, index) => item.classList.toggle('on', index <= step));
+        if (!reduceMotion && storyRect && (storyRect.bottom > -viewport || storyRect.top < viewport)) {
+          updateStory(storyRect, viewport);
         }
+
+        const middle = viewport / 2;
+        parallaxReads.forEach(({ item, center }) => {
+          item.offset = (middle - center) * item.speed;
+          item.element.style.setProperty('--par', item.offset.toFixed(1));
+        });
 
         queued = false;
       };
@@ -171,21 +224,44 @@ const siteName = app.name;
       window.addEventListener('resize', onScroll);
       updateScroll();
 
-      // Revelados suaves al entrar en pantalla.
+      // Botones magnéticos: se desplazan unos píxeles hacia el cursor.
+      if (finePointer && !reduceMotion) {
+        document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((element) => {
+          element.addEventListener('pointermove', (event) => {
+            const rect = element.getBoundingClientRect();
+            const dx = event.clientX - (rect.left + rect.width / 2);
+            const dy = event.clientY - (rect.top + rect.height / 2);
+            element.style.setProperty('--tx', `${clamp(dx / (rect.width / 2)) * 9}px`);
+            element.style.setProperty('--ty', `${clamp(dy / (rect.height / 2)) * 7}px`);
+          });
+          element.addEventListener('pointerleave', () => {
+            element.style.setProperty('--tx', '0px');
+            element.style.setProperty('--ty', '0px');
+          });
+        });
+      }
+
+      // Revelados suaves al entrar en pantalla. Los elementos que entran a la vez
+      // se muestran en cascada; después se quita el retardo para no frenar el hover.
       const reveals = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
       if (reduceMotion || !('IntersectionObserver' in window)) {
-        reveals.forEach((element) => element.classList.add('is-visible'));
+        reveals.forEach((element) => element.classList.add('is-visible', 'is-settled'));
       } else {
         const revealObserver = new IntersectionObserver(
           (entries) => {
+            let order = 0;
             entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                revealObserver.unobserve(entry.target);
-              }
+              if (!entry.isIntersecting) return;
+              const target = entry.target as HTMLElement;
+              const delay = Math.min(order, 6) * 90;
+              order += 1;
+              target.style.setProperty('--reveal-delay', `${delay}ms`);
+              target.classList.add('is-visible');
+              window.setTimeout(() => target.classList.add('is-settled'), 800 + delay);
+              revealObserver.unobserve(target);
             });
           },
-          { threshold: 0.12 },
+          { threshold: 0.1, rootMargin: '0px 0px -6% 0px' },
         );
         reveals.forEach((element) => revealObserver.observe(element));
       }

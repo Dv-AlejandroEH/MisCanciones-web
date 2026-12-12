@@ -1,70 +1,249 @@
 ---
-import { withBase } from '../utils/assets';
+import { withBase, appHref } from '../utils/assets';
+import { app } from '../data/app';
 import PhoneFrame from './PhoneFrame.astro';
 
+const appLink = appHref(app.apkUrl);
+
+// Cada paso tiene su tarjeta de texto y su propia pantalla dentro del móvil.
+const steps = [
+  {
+    kicker: 'Unifica',
+    kickerEn: 'Bring it together',
+    color: '#1ed760',
+    title: [
+      { text: 'Tu música vive en', en: 'Your music lives in' },
+      { text: 'mil sitios', en: 'a hundred places', pill: true },
+    ],
+    text: 'Búsqueda, álbumes, playlists, descargas… Deja de saltar entre apps: todo llega a una sola biblioteca.',
+    textEn: 'Search, albums, playlists, downloads… Stop jumping between apps: everything lands in one library.',
+    final: false,
+  },
+  {
+    kicker: 'Búsqueda',
+    kickerEn: 'Search',
+    color: '#2a7fff',
+    title: [
+      { text: 'Encuentra en', en: 'Find it in' },
+      { text: 'segundos', en: 'seconds', pill: true },
+    ],
+    text: 'Canciones, artistas, álbumes y podcasts. También con errores tipográficos.',
+    textEn: 'Songs, artists, albums and podcasts. Typos included.',
+    final: false,
+  },
+  {
+    kicker: 'Playlists',
+    kickerEn: 'Playlists',
+    color: '#f0a500',
+    title: [
+      { text: 'Ordénalo', en: 'Order it' },
+      { text: 'a tu manera', en: 'your way', pill: true },
+    ],
+    text: 'Crea listas, guarda favoritos y da forma a tu biblioteca.',
+    textEn: 'Create lists, save favourites and shape your library.',
+    final: false,
+  },
+  {
+    kicker: 'Sin conexión',
+    kickerEn: 'Offline',
+    color: '#ff6b6b',
+    title: [
+      { text: 'Sigue sonando', en: 'Keep listening' },
+      { text: 'sin internet', en: 'without internet', pill: true },
+    ],
+    text: 'Descarga tus canciones y llévalas contigo a donde vayas. Sin cuenta, sin tarjeta y sin suscripción.',
+    textEn: 'Download your songs and take them wherever you go. No account, no card, no subscription.',
+    final: true,
+  },
+];
+
 const sources = [
-  { label: 'Búsqueda', en: 'Search', color: '#1ed760', x: '-40vw', y: '-24vh', r: '-10deg', art: withBase('art/UK.webp') },
-  { label: 'Álbumes', en: 'Albums', color: '#5656be', x: '38vw', y: '-28vh', r: '8deg', art: withBase('art/global.webp') },
-  { label: 'Playlists', en: 'Playlists', color: '#2a7fff', x: '-44vw', y: '20vh', r: '-7deg', art: withBase('art/mexico.webp') },
-  { label: 'Descargas', en: 'Downloads', color: '#f0a500', x: '42vw', y: '24vh', r: '9deg', art: withBase('art/spain.webp') },
-  { label: 'Favoritos', en: 'Favourites', color: '#ff6b6b', x: '-18vw', y: '34vh', r: '5deg', art: withBase('art/brasil.webp') },
-  { label: 'Artistas', en: 'Artists', color: '#8e5aff', x: '20vw', y: '-36vh', r: '-6deg', art: withBase('art/argentina.webp') },
+  { label: 'Búsqueda', en: 'Search', color: '#1ed760', art: withBase('art/UK.webp') },
+  { label: 'Álbumes', en: 'Albums', color: '#5656be', art: withBase('art/global.webp') },
+  { label: 'Playlists', en: 'Playlists', color: '#2a7fff', art: withBase('art/mexico.webp') },
+  { label: 'Descargas', en: 'Downloads', color: '#f0a500', art: withBase('art/spain.webp') },
+  { label: 'Favoritos', en: 'Favourites', color: '#ff6b6b', art: withBase('art/brasil.webp') },
+  { label: 'Artistas', en: 'Artists', color: '#8e5aff', art: withBase('art/argentina.webp') },
+];
+
+const results = [
+  { title: 'Midnight Drive', artist: 'Neon Coast', art: withBase('art/UK.webp') },
+  { title: 'Neon Waves', artist: 'Luz Eléctrica', art: withBase('art/global.webp') },
+  { title: 'Sunset Loops', artist: 'Costa Sur', art: withBase('art/spain.webp') },
+];
+
+const playlists = [
+  { title: 'Favoritas', en: 'Favourites', count: 24, art: withBase('art/mexico.webp') },
+  { title: 'Top mixes', en: 'Top mixes', count: 12, art: withBase('art/brasil.webp') },
+  { title: 'Viaje', en: 'Road trip', count: 8, art: withBase('art/argentina.webp') },
 ];
 ---
 
 <section id="como-funciona" class="story-section" data-story>
   <div class="story-stage">
-    <div class="story-halo" aria-hidden="true"></div>
+    <div class="story-halo" data-story-halo aria-hidden="true"></div>
 
-    <div class="story-heading" data-story-heading>
-      <h2 class="story-line story-line-a" data-story-line="a">
-        Tu música vive en <span class="pill-white">mil sitios</span>
-      </h2>
-      <h2 class="story-line story-line-b" data-story-line="b">
-        ¿Por qué no <span class="pill-white">juntarlas?</span>
-      </h2>
-    </div>
-
-    <div class="story-sources" aria-hidden="true">
+    <div class="story-cards">
       {
-        sources.map((source) => (
-          <div
-            class="source-card"
-            style={`--sx:${source.x};--sy:${source.y};--sr:${source.r};--sc:${source.color}`}
-            data-source
-          >
-            <img src={source.art} alt="" />
-            <span data-en={source.en}>{source.label}</span>
-          </div>
+        steps.map((step, index) => (
+          <article class="story-card" data-story-card={index} style={`--sc:${step.color}`}>
+            <span class="story-card-kicker">
+              <i aria-hidden="true" />
+              <span data-en={step.kickerEn}>{step.kicker}</span>
+            </span>
+            <h3>
+              {step.title.map((part) =>
+                part.pill ? (
+                  <span class="pill-white" data-en={part.en}>
+                    {part.text}
+                  </span>
+                ) : (
+                  <span data-en={part.en}>{part.text}</span>
+                ),
+              )}
+            </h3>
+            <p data-en={step.textEn}>{step.text}</p>
+
+            {step.final && (
+              <div class="story-card-actions">
+                <a
+                  href={appLink}
+                  download="MisCanciones.apk"
+                  class="cta-pill shine"
+                  data-smart-download
+                  data-magnetic
+                >
+                  <span data-smart-icon aria-hidden="true">↓</span>
+                  <span data-smart-label data-en="Download APK" data-es="Descargar APK">
+                    Descargar APK
+                  </span>
+                </a>
+                <a href="#personalizacion" class="story-card-link shine" data-en="Try the live demo →">
+                  Prueba la demo en vivo →
+                </a>
+              </div>
+            )}
+          </article>
         ))
       }
     </div>
 
-    <div class="story-phone" data-story-phone>
-      <PhoneFrame label="Mis Canciones reuniendo todas tus fuentes">
-        <div class="phone-status"><span>9:41</span><span>▮▮▮</span></div>
-        <p class="mt-5 text-[10px] text-white/50" data-en="Your library">Tu biblioteca</p>
-        <div class="mt-4 grid grid-cols-3 gap-2">
-          {sources.map((source) => <img src={source.art} alt="" class="aspect-square w-full rounded-lg object-cover" />)}
-        </div>
-        <div class="mt-4 flex gap-1.5 overflow-hidden">
-          {sources.map((source) => <span class="h-1.5 flex-1 rounded-full" style={`background:${source.color}`}></span>)}
-        </div>
-        <p class="mt-4 text-center text-[11px] font-extrabold text-white" data-en="All in one place">Todo en un solo lugar</p>
-      </PhoneFrame>
-    </div>
+    <div class="story-device">
+      <div class="story-sources" aria-hidden="true">
+        {
+          sources.map((source) => (
+            <div class="source-card" data-source style={`--sc:${source.color}`}>
+              <img src={source.art} alt="" />
+              <span data-en={source.en}>{source.label}</span>
+            </div>
+          ))
+        }
+      </div>
 
-    <div class="story-final" data-story-final>
-      <span class="section-kicker" data-en="One home for your music">Un hogar para tu música</span>
-      <h2 class="story-final-title" data-en="Every source, one app.">Todas tus fuentes,<br />en una sola app.</h2>
-      <p class="story-final-text" data-en="Search, save, organise and play without jumping between apps. Everything stays yours, and it stays free.">
-        Busca, guarda, organiza y reproduce sin saltar entre apps. Todo sigue siendo tuyo y sigue siendo gratis.
-      </p>
-      <p class="story-final-note" data-en="Available now on web, Android, Windows and Linux">Disponible ahora en web, Android, Windows y Linux</p>
+      <div class="story-phone" data-story-phone>
+        <PhoneFrame label="Pantallas de Mis Canciones mientras te desplazas">
+          <div class="phone-status"><span>9:41</span><span>▮▮▮</span></div>
+
+          <div class="story-screens">
+            <div class="story-screen" data-story-screen>
+              <p class="mt-4 text-[10px] text-white/50" data-en="Your library">Tu biblioteca</p>
+              <div class="mt-3 grid grid-cols-3 gap-2">
+                {sources.map((source) => <img src={source.art} alt="" class="aspect-square w-full rounded-lg object-cover" />)}
+              </div>
+              <div class="mt-3 flex gap-1.5">
+                {sources.map((source) => <span class="h-1.5 flex-1 rounded-full" style={`background:${source.color}`}></span>)}
+              </div>
+              <p class="mt-auto pb-3 text-center text-[12px] font-extrabold tracking-[-0.03em] text-white" data-en="All in one place">
+                Todo en un solo lugar
+              </p>
+              <div class="phone-tabbar">
+                <span class="text-app-primary-bright">Inicio</span><span>Buscar</span><span>Biblioteca</span><span>Crear</span>
+              </div>
+            </div>
+
+            <div class="story-screen" data-story-screen>
+              <p class="mt-4 text-[10px] text-white/50" data-en="Search">Buscar</p>
+              <div class="mt-2 flex items-center gap-2 rounded-full border border-app-primary/50 bg-white/5 px-3 py-2">
+                <span class="text-app-primary-bright">⌕</span>
+                <span class="text-[10px] text-white/80" data-en="midnight drive">midnight drive</span>
+              </div>
+              <div class="mt-4 space-y-3">
+                {
+                  results.map((item) => (
+                    <div class="flex items-center gap-2.5">
+                      <img src={item.art} alt="" class="h-10 w-10 rounded-lg object-cover" />
+                      <span class="min-w-0 flex-1">
+                        <span class="block truncate text-[11px] font-semibold text-white">{item.title}</span>
+                        <span class="block truncate text-[9px] text-white/45">{item.artist}</span>
+                      </span>
+                      <span class="text-app-primary-bright">▸</span>
+                    </div>
+                  ))
+                }
+              </div>
+              <div class="phone-tabbar mt-auto">
+                <span>Inicio</span><span class="text-app-primary-bright">Buscar</span><span>Biblioteca</span><span>Crear</span>
+              </div>
+            </div>
+
+            <div class="story-screen" data-story-screen>
+              <p class="mt-4 text-[11px] font-extrabold text-white" data-en="Your playlists">Tus playlists</p>
+              <div class="mt-3 flex gap-1.5">
+                <span class="rounded-full bg-app-primary px-2.5 py-1 text-[9px] font-bold text-black" data-en="All">Todo</span>
+                <span class="rounded-full bg-white/10 px-2.5 py-1 text-[9px] text-white/60" data-en="Favourites">Favoritas</span>
+              </div>
+              <div class="mt-4 space-y-2">
+                {
+                  playlists.map((list) => (
+                    <div class="flex items-center gap-2 rounded-lg bg-white/5 p-2">
+                      <img src={list.art} alt="" class="h-9 w-9 rounded object-cover" />
+                      <span class="min-w-0 flex-1 truncate text-[10px] font-semibold text-white" data-en={list.en}>
+                        {list.title}
+                      </span>
+                      <span class="text-[9px] text-white/40">{list.count}</span>
+                    </div>
+                  ))
+                }
+              </div>
+              <div class="mt-3 flex items-center gap-2 rounded-lg border border-dashed border-white/20 p-2">
+                <span class="grid h-7 w-7 place-items-center rounded-md bg-app-primary text-xs text-black">+</span>
+                <span class="text-[10px] font-semibold text-white" data-en="New playlist">Nueva playlist</span>
+              </div>
+              <div class="phone-tabbar mt-auto">
+                <span>Inicio</span><span>Buscar</span><span class="text-app-primary-bright">Biblioteca</span><span>Crear</span>
+              </div>
+            </div>
+
+            <div class="story-screen" data-story-screen>
+              <p class="mt-4 text-[10px] text-white/50" data-en="Downloaded">Descargado</p>
+              <p class="text-[11px] font-extrabold text-white" data-en="Ready to go">Listas para salir</p>
+              <div class="mt-3 space-y-2">
+                {
+                  results.map((item) => (
+                    <div class="flex items-center gap-2.5 rounded-lg bg-white/5 p-2">
+                      <img src={item.art} alt="" class="h-9 w-9 rounded object-cover" />
+                      <span class="min-w-0 flex-1 truncate text-[10px] font-semibold text-white">{item.title}</span>
+                      <span class="text-app-primary-bright">↓</span>
+                    </div>
+                  ))
+                }
+              </div>
+              <div class="mt-auto mb-3 flex items-center gap-2 rounded-xl bg-white/10 p-2">
+                <img src={results[0].art} alt="" class="h-8 w-8 rounded-md object-cover" />
+                <span class="min-w-0 flex-1 truncate text-[10px] font-semibold text-white">Midnight Drive</span>
+                <span class="grid h-7 w-7 place-items-center rounded-full bg-app-primary-bright text-[10px] text-black">▶</span>
+              </div>
+              <div class="phone-tabbar">
+                <span class="text-app-primary-bright">Inicio</span><span>Buscar</span><span>Biblioteca</span><span>Crear</span>
+              </div>
+            </div>
+          </div>
+        </PhoneFrame>
+      </div>
     </div>
 
     <div class="story-steps" aria-hidden="true">
-      <i class="on"></i><i></i><i></i><i></i>
+      {steps.map(() => <i></i>)}
     </div>
   </div>
 </section>

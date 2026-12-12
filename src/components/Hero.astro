@@ -11,7 +11,8 @@ const recent = [
 ---
 
 <section id="inicio" class="hero-section" data-hero>
-  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-glow" data-depth aria-hidden="true"></div>
+  <div class="hero-orb" data-depth aria-hidden="true"></div>
 
   <div class="hero-copy" data-hero-copy>
     <span class="pill-white hero-eyebrow">v{app.version} · Web + Android + Windows + Linux</span>
@@ -26,11 +27,11 @@ const recent = [
     </p>
 
     <div class="download-row">
-      <a href={appHref(app.apkUrl)} download="MisCanciones.apk" class="store-pill" data-smart-download>
+      <a href={appHref(app.apkUrl)} download="MisCanciones.apk" class="store-pill shine" data-smart-download data-magnetic>
         <span class="smart-icon h-5 w-5" data-smart-icon aria-hidden="true">↓</span>
         <span><strong data-smart-label data-en="Download APK" data-es="Descargar APK">Descargar APK</strong><small data-smart-detail>Android · directo</small></span>
       </a>
-      <a href={app.webUrl} target="_blank" rel="noopener" class="store-pill">
+      <a href={app.webUrl} target="_blank" rel="noopener" class="store-pill shine" data-magnetic>
         <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" /></svg>
         <span><strong data-en="Open web app">Abrir app web</strong><small>Sin instalar</small></span>
       </a>
@@ -50,7 +51,7 @@ const recent = [
     </div>
   </div>
 
-  <div class="hero-phones" aria-label="Pantallas de la aplicación">
+  <div class="hero-phones" data-tilt data-depth aria-label="Pantallas de la aplicación">
     <PhoneFrame class="hero-phone hero-phone-left" label="Pantalla de búsqueda de Mis Canciones">
       <div class="phone-status"><span>9:41</span><span>▮▮▮</span></div>
       <p class="mt-5 text-[11px] text-white/50" data-en="Search">Buscar</p>
@@ -112,3 +113,51 @@ const recent = [
     </PhoneFrame>
   </div>
 </section>
+
+<script>
+  // Tilt 3D del hero: el grupo de móviles y los halos de fondo giran y se
+  // desplazan hacia el cursor. El valor se interpola en cada frame para que el
+  // movimiento sea suave, y vuelve a reposo al salir del hero.
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const tilt = hero?.querySelector<HTMLElement>('[data-tilt]');
+  const layers = Array.from(hero?.querySelectorAll<HTMLElement>('[data-depth]') ?? []);
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (hero && tilt && finePointer && !reduceMotion) {
+    const clamp = (value: number) => Math.min(1, Math.max(0, value));
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let frame = 0;
+
+    const render = () => {
+      currentX += (targetX - currentX) * 0.1;
+      currentY += (targetY - currentY) * 0.1;
+      layers.forEach((layer) => {
+        layer.style.setProperty('--rx', currentX.toFixed(4));
+        layer.style.setProperty('--ry', currentY.toFixed(4));
+      });
+      const settled = Math.abs(targetX - currentX) < 0.001 && Math.abs(targetY - currentY) < 0.001;
+      frame = settled ? 0 : requestAnimationFrame(render);
+    };
+
+    const wake = () => {
+      if (!frame) frame = requestAnimationFrame(render);
+    };
+
+    hero.addEventListener('pointermove', (event) => {
+      const rect = hero.getBoundingClientRect();
+      targetX = clamp(((event.clientX - rect.left) / (rect.width || 1)) * 2 - 1);
+      targetY = clamp(((event.clientY - rect.top) / (rect.height || 1)) * 2 - 1);
+      wake();
+    });
+
+    hero.addEventListener('pointerleave', () => {
+      targetX = 0;
+      targetY = 0;
+      wake();
+    });
+  }
+</script>

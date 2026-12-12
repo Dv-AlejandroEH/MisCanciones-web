@@ -1,6 +1,7 @@
 ---
 import { withBase } from '../utils/assets';
 import PhoneFrame from './PhoneFrame.astro';
+import Spotlight from './Spotlight.astro';
 ---
 
 <section id="caracteristicas" class="bento-section">
@@ -10,14 +11,15 @@ import PhoneFrame from './PhoneFrame.astro';
       <h2 class="section-title-dark" data-en="One app. Every song.">Una app.<br />Todas tus canciones.</h2>
     </div>
 
-    <div class="bento-grid">
+    <div class="bento-grid" data-bento>
       <!-- Fila 1 -->
       <article class="bento-card bento-lg" data-reveal>
+        <Spotlight />
         <span class="bento-arrow" aria-hidden="true">↗</span>
         <span class="bento-kicker" data-en="Search">Búsqueda</span>
         <h3 class="bento-title" data-en="Find it in seconds">Encuentra en segundos</h3>
         <p class="bento-text" data-en="Songs, artists, albums and podcasts. Typos included.">Canciones, artistas, álbumes y podcasts. También con errores tipográficos.</p>
-        <PhoneFrame class="bento-phone bento-phone-left" label="Búsqueda en Mis Canciones">
+        <PhoneFrame data-parallax="-0.04" class="bento-phone bento-phone-left" label="Búsqueda en Mis Canciones">
           <div class="phone-status"><span>9:41</span><span>▮▮▮</span></div>
           <div class="mt-5 rounded-full border border-app-primary/50 bg-white/5 px-3 py-2 text-[10px] text-white/70">midnight drive</div>
           <div class="mt-4 space-y-2.5">
@@ -28,14 +30,15 @@ import PhoneFrame from './PhoneFrame.astro';
       </article>
 
       <article class="bento-card bento-lg" data-reveal>
+        <Spotlight />
         <span class="bento-arrow" aria-hidden="true">↗</span>
         <span class="bento-kicker" data-en="Playlists">Playlists</span>
         <h3 class="bento-title" data-en="Order it your way">Ordénalo a tu manera</h3>
         <p class="bento-text" data-en="Create lists, save favourites and shape your library.">Crea listas, guarda favoritos y da forma a tu biblioteca.</p>
-        <span class="float-pill float-pill-a">+ Favoritos</span>
-        <span class="float-pill float-pill-b">✓ Guardado</span>
-        <span class="float-pill float-pill-c">Nueva playlist</span>
-        <PhoneFrame class="bento-phone bento-phone-right" label="Playlists de Mis Canciones">
+        <span data-parallax="0.05" class="float-pill float-pill-a">+ Favoritos</span>
+        <span data-parallax="0.1" class="float-pill float-pill-b">✓ Guardado</span>
+        <span data-parallax="0.08" class="float-pill float-pill-c">Nueva playlist</span>
+        <PhoneFrame data-parallax="-0.05" class="bento-phone bento-phone-right" label="Playlists de Mis Canciones">
           <div class="phone-status"><span>9:41</span><span>▮▮▮</span></div>
           <p class="mt-5 text-sm font-extrabold text-white" data-en="Created by you">Creadas por ti</p>
           <div class="mt-3 space-y-2">
@@ -47,12 +50,14 @@ import PhoneFrame from './PhoneFrame.astro';
 
       <!-- Fila 2 -->
       <article class="bento-card bento-live" data-reveal>
+        <Spotlight />
         <span class="bento-kicker" data-en="Live library">Biblioteca viva</span>
         <p class="live-type">SIEMPRE<br />CONTIGO</p>
         <span class="bento-foot" data-en="Your music updates as you listen">Tu música se actualiza mientras escuchas</span>
       </article>
 
       <article class="bento-card bento-social" data-reveal>
+        <Spotlight />
         <span class="bento-kicker" data-en="Made with you">Contigo</span>
         <div class="social-orbit" aria-hidden="true">
           <span class="orbit-ring"></span><span class="orbit-ring orbit-ring-2"></span>
@@ -62,8 +67,9 @@ import PhoneFrame from './PhoneFrame.astro';
       </article>
 
       <article class="bento-card bento-controls" data-reveal>
+        <Spotlight />
         <span class="bento-kicker" data-en="Playback">Reproducción</span>
-        <PhoneFrame class="bento-phone bento-phone-tilt" label="Controles del reproductor">
+        <PhoneFrame data-parallax="-0.04" class="bento-phone bento-phone-tilt" label="Controles del reproductor">
           <div class="phone-status"><span>9:41</span><span>▮▮▮</span></div>
           <div class="mx-auto mt-6 grid h-24 w-24 place-items-center rounded-2xl bg-gradient-to-br from-app-primary via-[#5656be] to-[#ff6b6b] text-3xl text-black">♪</div>
           <div class="mt-4 flex items-center justify-center gap-3 text-white"><span>◀◀</span><span class="grid h-9 w-9 place-items-center rounded-full bg-app-primary-bright text-black">▶</span><span>▶▶</span></div>
@@ -72,6 +78,7 @@ import PhoneFrame from './PhoneFrame.astro';
 
       <!-- Fila 3 -->
       <article class="bento-card bento-mosaic" data-reveal>
+        <Spotlight />
         <span class="bento-kicker" data-en="Every mood">Cada momento</span>
         <div class="mosaic">
           <span class="mosaic-item mosaic-orange" data-en="Rock">Rock</span>
@@ -84,8 +91,9 @@ import PhoneFrame from './PhoneFrame.astro';
       </article>
 
       <article class="bento-card bento-stories" data-reveal>
+        <Spotlight />
         <span class="bento-kicker" data-en="Your year in music">Tu año en música</span>
-        <PhoneFrame class="bento-phone bento-phone-stories" label="Resumen de escucha">
+        <PhoneFrame data-parallax="-0.05" class="bento-phone bento-phone-stories" label="Resumen de escucha">
           <div class="phone-status"><span>9:41</span><span>▮▮▮</span></div>
           <p class="mt-5 text-[10px] uppercase tracking-widest text-app-primary-bright" data-en="Monthly recap">Resumen mensual</p>
           <div class="mt-3 grid grid-cols-7 gap-1">
@@ -103,3 +111,48 @@ import PhoneFrame from './PhoneFrame.astro';
     </div>
   </div>
 </section>
+
+<script>
+  // Spotlight de las tarjetas Bento: el foco de fondo y el aro del borde
+  // siguen al ratón mediante variables CSS que solo alimentan transforms.
+  const grid = document.querySelector<HTMLElement>('[data-bento]');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (grid && finePointer) {
+    let frame = 0;
+    let lastEvent: PointerEvent | null = null;
+
+    const place = (card: HTMLElement, x: number, y: number) => {
+      card.style.setProperty('--mx', `${x.toFixed(1)}px`);
+      card.style.setProperty('--my', `${y.toFixed(1)}px`);
+    };
+
+    const apply = (card: HTMLElement) => {
+      frame = 0;
+      if (!lastEvent) return;
+      const rect = card.getBoundingClientRect();
+      place(card, lastEvent.clientX - rect.left, lastEvent.clientY - rect.top);
+    };
+
+    grid.querySelectorAll<HTMLElement>('.bento-card').forEach((card) => {
+      card.addEventListener('pointerenter', (event) => {
+        lastEvent = event as PointerEvent;
+        // La luz aparece donde entra el ratón, no en el centro de la tarjeta.
+        apply(card);
+        card.classList.add('is-spot');
+      });
+
+      card.addEventListener('pointermove', (event) => {
+        lastEvent = event as PointerEvent;
+        if (!frame) frame = requestAnimationFrame(() => apply(card));
+      });
+
+      card.addEventListener('pointerleave', () => {
+        window.cancelAnimationFrame(frame);
+        frame = 0;
+        lastEvent = null;
+        card.classList.remove('is-spot');
+      });
+    });
+  }
+</script>
