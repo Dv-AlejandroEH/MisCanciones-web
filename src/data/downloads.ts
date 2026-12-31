@@ -1,7 +1,7 @@
 const releaseBase =
-  'https://github.com/Dv-AlejandroEH/MisCanciones-web/releases/download/v2.0.0/';
+  'https://github.com/Dv-AlejandroEH/MisCanciones-web/releases/download/v2.0.1/';
 const androidReleaseBase =
-  'https://github.com/Dv-AlejandroEH/MisCanciones-web/releases/download/v2.0.0/';
+  'https://github.com/Dv-AlejandroEH/MisCanciones-web/releases/download/v2.0.1/';
 const linuxReleaseBase =
   'https://github.com/Dv-AlejandroEH/MisCanciones-web/releases/download/v1.2.0/';
 
@@ -47,17 +47,17 @@ export interface DownloadOption {
 }
 
 export const downloads = {
-  version: '2.0.0',
-  tag: 'v2.0.0',
-  releaseUrl: 'https://github.com/Dv-AlejandroEH/MisCanciones-web/releases/tag/v2.0.0',
+  version: '2.0.1',
+  tag: 'v2.0.1',
+  releaseUrl: 'https://github.com/Dv-AlejandroEH/MisCanciones-web/releases/tag/v2.0.1',
   checksumUrl: `${androidReleaseBase}SHA256SUMS.txt`,
   linuxChecksumUrl: `${linuxReleaseBase}SHA256SUMS-linux.txt`,
   files: {
-    android: `${androidReleaseBase}MisCanciones-2.0.0-android.apk`,
-    androidTv: `${androidReleaseBase}MisCanciones-2.0.0-tv.apk`,
-    windowsSetup: `${releaseBase}MisCanciones-2.0.0-windows-setup.exe`,
-    windowsMsi: `${releaseBase}MisCanciones-2.0.0-windows-x64.msi`,
-    windowsPortable: `${releaseBase}MisCanciones-2.0.0-windows-portable.zip`,
+    android: `${androidReleaseBase}MisCanciones-2.0.1-android.apk`,
+    androidTv: `${androidReleaseBase}MisCanciones-2.0.1-tv.apk`,
+    windowsSetup: `${releaseBase}MisCanciones-2.0.1-windows-setup.exe`,
+    windowsMsi: `${releaseBase}MisCanciones-2.0.1-windows-x64.msi`,
+    windowsPortable: `${releaseBase}MisCanciones-2.0.1-windows-portable.zip`,
     appimage: `${linuxReleaseBase}MisCanciones-1.2.0-linux-x86_64.AppImage`,
     deb: `${linuxReleaseBase}MisCanciones-1.2.0-linux-amd64.deb`,
     rpm: `${linuxReleaseBase}MisCanciones-1.2.0-linux-x86_64.rpm`,
@@ -85,7 +85,7 @@ export const downloadOptions: DownloadOption[] = [
     chipEn: 'Android',
     format: 'APK',
     size: '196 MB',
-    file: 'MisCanciones-2.0.0-android.apk',
+    file: 'MisCanciones-2.0.1-android.apk',
     href: downloads.files.android,
   },
   {
@@ -104,7 +104,7 @@ export const downloadOptions: DownloadOption[] = [
     chipEn: 'Android TV',
     format: 'APK',
     size: '196 MB',
-    file: 'MisCanciones-2.0.0-tv.apk',
+    file: 'MisCanciones-2.0.1-tv.apk',
     href: downloads.files.androidTv,
   },
   {
@@ -123,7 +123,7 @@ export const downloadOptions: DownloadOption[] = [
     chipEn: '.exe installer',
     format: '.exe',
     size: '114 MB',
-    file: 'MisCanciones-2.0.0-windows-setup.exe',
+    file: 'MisCanciones-2.0.1-windows-setup.exe',
     href: downloads.files.windowsSetup,
     featureTitleEs: 'Instala Mis Canciones en Windows',
     featureTitleEn: 'Install Mis Canciones on Windows',
@@ -146,7 +146,7 @@ export const downloadOptions: DownloadOption[] = [
     chipEn: 'MSI package',
     format: '.msi',
     size: '124 MB',
-    file: 'MisCanciones-2.0.0-windows-x64.msi',
+    file: 'MisCanciones-2.0.1-windows-x64.msi',
     href: downloads.files.windowsMsi,
     featureTitleEs: 'MSI para equipos gestionados',
     featureTitleEn: 'MSI for managed devices',
@@ -169,7 +169,7 @@ export const downloadOptions: DownloadOption[] = [
     chipEn: 'Portable',
     format: '.zip',
     size: '124 MB',
-    file: 'MisCanciones-2.0.0-windows-portable.zip',
+    file: 'MisCanciones-2.0.1-windows-portable.zip',
     href: downloads.files.windowsPortable,
     featureTitleEs: 'Windows portable, sin instalar',
     featureTitleEn: 'Portable Windows, no install needed',
