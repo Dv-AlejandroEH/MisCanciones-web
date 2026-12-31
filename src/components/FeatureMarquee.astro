@@ -1,0 +1,33 @@
+---
+const items = [
+  { es: 'Jams en vivo', en: 'Live Jams' },
+  { es: 'Letras sincronizadas con 2 opciones', en: 'Synced lyrics with 2 options' },
+  { es: 'Mixer con fundidos', en: 'Mixer with crossfades' },
+  { es: 'Android TV · Google TV', en: 'Android TV · Google TV' },
+  { es: 'Android Auto', en: 'Android Auto' },
+  { es: 'Amigos y playlists colaborativas', en: 'Friends & collaborative playlists' },
+  { es: 'Controla tus dispositivos', en: 'Control your devices' },
+  { es: '8 temas de color', en: '8 color themes' },
+  { es: '12 idiomas', en: '12 languages' },
+  { es: 'Portadas animadas', en: 'Animated covers' },
+  { es: 'Sin conexión', en: 'Offline listening' },
+  { es: 'Vídeo en la carátula', en: 'Video on the artwork' },
+];
+---
+
+<div class="feature-marquee" aria-label="Novedades de Mis Canciones">
+  <div class="feature-marquee-track">
+    {
+      [0, 1].map((pass) => (
+        <div class="feature-marquee-group" aria-hidden={pass === 1 ? 'true' : undefined}>
+          {items.map((item) => (
+            <span class="feature-marquee-item">
+              <i aria-hidden="true" />
+              <span data-en={item.en}>{item.es}</span>
+            </span>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>

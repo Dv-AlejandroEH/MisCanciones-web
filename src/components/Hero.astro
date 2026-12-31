@@ -8,6 +8,41 @@ const recent = [
   { title: 'España Top', artist: 'Playlist', art: withBase('art/spain.webp') },
   { title: 'México Mix', artist: 'Playlist', art: withBase('art/mexico.webp') },
 ];
+
+const highlights = [
+  { es: 'Jams en vivo', en: 'Live Jams' },
+  { es: 'Letras sincronizadas', en: 'Synced lyrics' },
+  { es: 'Mixer con fundidos', en: 'Mixer with crossfades' },
+  { es: 'Android TV y Auto', en: 'Android TV & Auto' },
+  { es: 'Sin conexión', en: 'Offline' },
+];
+
+const platforms = [
+  {
+    label: 'Android',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M8 7 6.5 4.5M16 7l1.5-2.5M9 12h.01M15 12h.01M9 15c1.6 1.2 4.4 1.2 6 0"/></svg>',
+  },
+  {
+    label: 'Android TV',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4M7 9l2 2-2 2M12 13h4"/></svg>',
+  },
+  {
+    label: 'Android Auto',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 14h16M5 14l1.2-4.2A2 2 0 0 1 8.1 8h7.8a2 2 0 0 1 1.9 1.8L19 14v4h-3v-2H8v2H5v-4Z"/><circle cx="8" cy="14.5" r=".7" fill="currentColor"/><circle cx="16" cy="14.5" r=".7" fill="currentColor"/></svg>',
+  },
+  {
+    label: 'Windows',
+    icon: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4.6 10.7 3.5v7.4H3V4.6Zm8.9-1.2L21 2v8.9h-9.1V3.4ZM3 12.1h7.7v7.4L3 18.4v-6.3Zm8.9 0H21V21l-9.1-1.3v-7.6Z"/></svg>',
+  },
+  {
+    label: 'Linux',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2c-2.8 0-4.3 2.6-4.1 6.2-.2 2.1-1.6 3.6-2.4 5.6-.9 2.3.2 5.5 2.9 6.4.9.3 1.7.1 2.4-.4.7.5 1.5.7 2.4.4 2.7-.9 3.8-4.1 2.9-6.4-.8-2-2.2-3.5-2.4-5.6C16.3 4.6 14.8 2 12 2Z"/><path d="M9.5 13.5h5M10 18c1.2.7 2.8.7 4 0"/></svg>',
+  },
+  {
+    label: 'Web',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>',
+  },
+];
 ---
 
 <section id="inicio" class="hero-section" data-hero>
@@ -15,30 +50,52 @@ const recent = [
   <div class="hero-orb" data-depth aria-hidden="true"></div>
 
   <div class="hero-copy" data-hero-copy>
-    <span class="pill-white hero-eyebrow">v{app.version} · Web + Android + Windows + Linux</span>
+    <span class="pill-white hero-eyebrow">v{app.version} · Android · Android TV · Auto · Windows · Linux · Web</span>
 
     <h1 class="hero-title">
       <span>Tu música,</span>
       <span class="text-app-primary-bright" data-en="without limits.">sin límites.</span>
     </h1>
 
-    <p class="hero-subtitle" data-en="Search, organize and listen to your music without paying or subscribing.">
-      Busca, organiza y escucha tu música sin pagar ni suscribirte.
+    <p
+      class="hero-subtitle"
+      data-en="Search, organize and listen for free. Synced lyrics, live Jams, Mixer, friends and all your devices in one app."
+    >
+      Busca, organiza y escucha gratis. Letras sincronizadas, Jams en vivo, Mixer, amigos y todos tus dispositivos en una sola app.
     </p>
+
+    <div class="hero-tags" aria-label="Funciones destacadas">
+      {
+        highlights.map((tag) => (
+          <span class="hero-tag">
+            <i aria-hidden="true" />
+            <span data-en={tag.en}>{tag.es}</span>
+          </span>
+        ))
+      }
+    </div>
 
     <div class="download-row">
       <a href={appHref(app.apkUrl)} download="MisCanciones.apk" class="store-pill shine" data-smart-download data-magnetic>
         <span class="smart-icon h-5 w-5" data-smart-icon aria-hidden="true">↓</span>
-        <span><strong data-smart-label data-en="Download APK" data-es="Descargar APK">Descargar APK</strong><small data-smart-detail>Android · directo</small></span>
+        <span>
+          <strong data-smart-label data-en="Download APK" data-es="Descargar APK">Descargar APK</strong>
+          <small data-smart-detail>Android · directo</small>
+        </span>
       </a>
       <a href={app.webUrl} target="_blank" rel="noopener" class="store-pill shine" data-magnetic>
         <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" /></svg>
-        <span><strong data-en="Open web app">Abrir app web</strong><small>Sin instalar</small></span>
+        <span>
+          <strong data-en="Open web app">Abrir app web</strong>
+          <small data-en="No install">Sin instalar</small>
+        </span>
       </a>
     </div>
-    <a href="#descargas" class="mt-4 inline-flex text-sm font-semibold text-white/70 underline decoration-white/30 underline-offset-4 hover:text-white" data-en="Linux downloads →">
-      Descargas para Linux →
-    </a>
+
+    <div class="hero-links">
+      <a href="#descargas" data-en="Downloads for Windows, Linux and TV →">Descargas para Windows, Linux y TV →</a>
+      <a href="#funciones" data-en="See all features →">Ver todas las funciones →</a>
+    </div>
 
     <div class="social-proof">
       <div class="avatar-stack" aria-hidden="true">
@@ -47,17 +104,55 @@ const recent = [
         <img src={withBase('art/mexico.webp')} alt="" />
         <img src={withBase('art/argentina.webp')} alt="" />
       </div>
-      <p><strong>100% gratis</strong> · {app.platforms.join(' + ')} · <span data-en="no subscription">sin suscripción</span></p>
+      <p>
+        <strong data-en="Free to start">Gratis para empezar</strong> ·
+        <span data-en="optional Premium 0.99 €/month">Premium opcional 0,99 €/mes</span> ·
+        <span data-en="6 platforms">6 plataformas</span>
+      </p>
+    </div>
+
+    <div class="hero-platforms" aria-label="Plataformas compatibles">
+      {
+        platforms.map((platform) => (
+          <span class="hero-platform-chip">
+            <span class="hero-platform-icon" set:html={platform.icon} />
+            <span>{platform.label}</span>
+          </span>
+        ))
+      }
     </div>
   </div>
 
   <div class="hero-phones" data-tilt data-depth aria-label="Pantallas de la aplicación">
+    <div class="hero-tv" aria-hidden="true">
+      <div class="hero-tv-screen">
+        <div class="hero-tv-top">
+          <span class="hero-tv-brand">MisCanciones TV</span>
+          <span class="hero-tv-pill">Android TV · Google TV</span>
+        </div>
+        <div class="hero-tv-body">
+          <img src={withBase('art/global.webp')} alt="" class="hero-tv-art" />
+          <div class="hero-tv-info">
+            <span class="hero-tv-kicker">Sonando ahora</span>
+            <strong>Global Hits</strong>
+            <span class="hero-tv-meta">Mis Canciones · Letras a pantalla completa</span>
+            <div class="hero-tv-progress"><i /></div>
+            <div class="hero-tv-controls"><span>◀◀</span><span class="hero-tv-ok">OK</span><span>▶▶</span></div>
+          </div>
+        </div>
+        <div class="hero-tv-remote">
+          <span>◀ ▶ ±10 s</span><span>OK reproducir</span><span>Atrás volver</span>
+        </div>
+      </div>
+    </div>
+
     <PhoneFrame class="hero-phone hero-phone-left" label="Pantalla de búsqueda de Mis Canciones">
       <div class="phone-status"><span>9:41</span><span>▮▮▮</span></div>
       <p class="mt-5 text-[11px] text-white/50" data-en="Search">Buscar</p>
       <div class="mt-2 flex items-center gap-2 rounded-full border border-app-primary/50 bg-white/5 px-3 py-2">
         <span class="text-app-primary-bright">⌕</span>
         <span class="text-[10px] text-white/70" data-en="songs, artists...">canciones, artistas...</span>
+        <span class="ml-auto text-app-primary-bright">🎙</span>
       </div>
       <div class="mt-4 space-y-3">
         {
@@ -68,35 +163,51 @@ const recent = [
                 <span class="block truncate text-[11px] font-semibold text-white">{item.title}</span>
                 <span class="block truncate text-[9px] text-white/45">{item.artist}</span>
               </span>
+              <span class="text-[10px] text-app-primary-bright">▸</span>
             </div>
           ))
         }
       </div>
-      <div class="phone-tabbar"><span class="text-app-primary-bright">Inicio</span><span>Buscar</span><span>Biblioteca</span><span>Crear</span></div>
+      <div class="mt-3 flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] p-2">
+        <span class="grid h-7 w-7 place-items-center rounded-lg bg-app-primary text-[10px] text-black">♪</span>
+        <span class="min-w-0 flex-1 truncate text-[9px] text-white/70" data-en="Live Jam · 4 friends listening">Jam en vivo · 4 amigos escuchando</span>
+      </div>
+      <div class="phone-tabbar"><span>Inicio</span><span class="text-app-primary-bright">Buscar</span><span>Biblioteca</span><span>Crear</span></div>
     </PhoneFrame>
 
     <PhoneFrame class="hero-phone hero-phone-center" label="Reproductor de Mis Canciones">
       <div class="phone-status"><span>9:41</span><span>▮▮▮</span></div>
       <p class="mt-5 text-center text-[10px] text-white/50" data-en="Now playing">Reproduciendo ahora</p>
-      <img src={withBase('art/global.webp')} alt="" class="mx-auto mt-4 aspect-square w-[78%] rounded-2xl object-cover shadow-2xl" />
-      <p class="mt-4 text-center text-sm font-extrabold text-white" data-en="Global Hits">Global Hits</p>
+      <div class="relative mx-auto mt-4 aspect-square w-[78%]">
+        <img src={withBase('art/global.webp')} alt="" class="h-full w-full rounded-2xl object-cover shadow-2xl" />
+        <span class="absolute right-2 top-2 rounded-full bg-black/60 px-2 py-0.5 text-[8px] font-bold text-white/80" data-en="Video">Vídeo</span>
+        <span class="absolute bottom-2 left-2 right-2 flex items-center justify-between rounded-xl bg-black/55 px-2 py-1 text-[8px] text-white/85 backdrop-blur">
+          <span class="truncate">Midnight Drive</span>
+          <span class="text-app-primary-bright">▶</span>
+        </span>
+      </div>
+      <p class="mt-3 text-center text-sm font-extrabold text-white" data-en="Global Hits">Global Hits</p>
       <p class="text-center text-[10px] text-white/50" data-en="Mis Canciones">Mis Canciones</p>
-      <div class="mx-auto mt-4 h-1 w-4/5 rounded-full bg-white/15"><div class="h-1 w-[38%] rounded-full bg-app-primary-bright"></div></div>
+      <div class="mx-auto mt-3 flex items-center justify-center gap-1.5">
+        <span class="rounded-full bg-app-primary px-2 py-0.5 text-[8px] font-bold text-black" data-en="Synced">Sincronizada</span>
+        <span class="rounded-full bg-white/10 px-2 py-0.5 text-[8px] text-white/60" data-en="Default">Predeterminada</span>
+      </div>
+      <div class="mx-auto mt-3 h-1 w-4/5 rounded-full bg-white/15"><div class="h-1 w-[38%] rounded-full bg-app-primary-bright"></div></div>
       <div class="mx-auto mt-1.5 flex w-4/5 justify-between text-[9px] text-white/45"><span>1:24</span><span>3:42</span></div>
       <div class="mt-4 flex items-center justify-center gap-5 text-white">
         <span class="text-white/50">⤨</span><span>◀◀</span>
         <span class="grid h-11 w-11 place-items-center rounded-full bg-app-primary-bright text-base text-black">▶</span>
-        <span>▶▶</span><span class="text-white/50">♥</span>
+        <span>▶▶</span><span class="text-app-primary-bright">♥</span>
       </div>
     </PhoneFrame>
 
     <PhoneFrame class="hero-phone hero-phone-right" label="Biblioteca de Mis Canciones">
       <div class="phone-status"><span>9:41</span><span>▮▮▮</span></div>
       <p class="mt-5 text-base font-extrabold tracking-[-0.03em] text-white" data-en="Your library">Tu biblioteca</p>
-      <div class="mt-3 flex gap-1.5">
+      <div class="mt-3 flex flex-wrap gap-1.5">
         <span class="rounded-full bg-app-primary px-2.5 py-1 text-[9px] font-bold text-black" data-en="All">Todo</span>
         <span class="rounded-full bg-white/10 px-2.5 py-1 text-[9px] text-white/60" data-en="Playlists">Playlists</span>
-        <span class="rounded-full bg-white/10 px-2.5 py-1 text-[9px] text-white/60" data-en="Albums">Álbumes</span>
+        <span class="rounded-full bg-white/10 px-2.5 py-1 text-[9px] text-white/60" data-en="Podcasts">Podcasts</span>
       </div>
       <div class="mt-4 space-y-2.5">
         {
@@ -109,13 +220,20 @@ const recent = [
           ))
         }
       </div>
+      <div class="mt-3 flex items-center gap-2 rounded-xl bg-white/[0.06] p-2">
+        <span class="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-app-primary to-[#5656be] text-[10px] text-black">⇄</span>
+        <span class="min-w-0 flex-1">
+          <span class="block truncate text-[10px] font-bold text-white" data-en="Output: Living room TV">Salida: TV del salón</span>
+          <span class="block text-[8px] text-white/45" data-en="Control from your phone">Control desde tu móvil</span>
+        </span>
+      </div>
       <div class="phone-tabbar"><span>Inicio</span><span>Buscar</span><span class="text-app-primary-bright">Biblioteca</span><span>Crear</span></div>
     </PhoneFrame>
   </div>
 </section>
 
 <script>
-  // Tilt 3D del hero: el grupo de móviles y los halos de fondo giran y se
+  // Tilt 3D del hero: el grupo de dispositivos y los halos de fondo giran y se
   // desplazan hacia el cursor. El valor se interpola en cada frame para que el
   // movimiento sea suave, y vuelve a reposo al salir del hero.
   const hero = document.querySelector<HTMLElement>('[data-hero]');

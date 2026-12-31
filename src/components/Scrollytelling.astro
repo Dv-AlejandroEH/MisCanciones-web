@@ -12,70 +12,64 @@ const steps = [
     kickerEn: 'Bring it together',
     color: '#1ed760',
     title: [
-      { text: 'Tu música vive en', en: 'Your music lives in' },
-      { text: 'mil sitios', en: 'a hundred places', pill: true },
+      { text: 'Tu música, en', en: 'Your music, in' },
+      { text: 'un solo lugar', en: 'one place', pill: true },
     ],
-    text: 'Búsqueda, álbumes, playlists, descargas… Deja de saltar entre apps: todo llega a una sola biblioteca.',
-    textEn: 'Search, albums, playlists, downloads… Stop jumping between apps: everything lands in one library.',
+    text: 'Búsqueda, álbumes, playlists, podcasts, favoritos y descargas. Deja de saltar entre apps: todo vive en una sola biblioteca.',
+    textEn: 'Search, albums, playlists, podcasts, favourites and downloads. Stop jumping between apps: everything lives in one library.',
     final: false,
   },
   {
-    kicker: 'Búsqueda',
-    kickerEn: 'Search',
+    kicker: 'Búsqueda y voz',
+    kickerEn: 'Search & voice',
     color: '#2a7fff',
     title: [
       { text: 'Encuentra en', en: 'Find it in' },
       { text: 'segundos', en: 'seconds', pill: true },
     ],
-    text: 'Canciones, artistas, álbumes y podcasts. También con errores tipográficos.',
-    textEn: 'Songs, artists, albums and podcasts. Typos included.',
+    text: 'Canciones, artistas, álbumes y podcasts, incluso con errores tipográficos o títulos con símbolos. Pulsa el micrófono y pídelo por voz.',
+    textEn: 'Songs, artists, albums and podcasts, even with typos or symbols in titles. Tap the mic and ask for it by voice.',
     final: false,
   },
   {
-    kicker: 'Playlists',
-    kickerEn: 'Playlists',
+    kicker: 'Letras y Mixer',
+    kickerEn: 'Lyrics & Mixer',
     color: '#f0a500',
     title: [
-      { text: 'Ordénalo', en: 'Order it' },
+      { text: 'Escucha', en: 'Listen' },
       { text: 'a tu manera', en: 'your way', pill: true },
     ],
-    text: 'Crea listas, guarda favoritos y da forma a tu biblioteca.',
-    textEn: 'Create lists, save favourites and shape your library.',
+    text: 'Letras sincronizadas con dos opciones y ajuste fino, vídeo en la carátula, crossfade y mezclas con fundidos y vista previa.',
+    textEn: 'Synced lyrics with two options and fine-tuning, song video on the cover, crossfade and mixes with crossfades and full preview.',
     final: false,
   },
   {
-    kicker: 'Sin conexión',
-    kickerEn: 'Offline',
+    kicker: 'En todas partes',
+    kickerEn: 'Everywhere',
     color: '#ff6b6b',
     title: [
-      { text: 'Sigue sonando', en: 'Keep listening' },
-      { text: 'sin internet', en: 'without internet', pill: true },
+      { text: 'Llévatela', en: 'Take it' },
+      { text: 'sin conexión', en: 'offline', pill: true },
     ],
-    text: 'Descarga tus canciones y llévalas contigo a donde vayas. Sin cuenta, sin tarjeta y sin suscripción.',
-    textEn: 'Download your songs and take them wherever you go. No account, no card, no subscription.',
+    text: 'Descarga canciones y podcasts, crea Jams en vivo con amigos y controla tus dispositivos. También en Android TV, Android Auto, Windows, Linux y Web.',
+    textEn: 'Download songs and podcasts, start live Jams with friends and control your devices. Also on Android TV, Android Auto, Windows, Linux and Web.',
     final: true,
   },
 ];
 
 const sources = [
   { label: 'Búsqueda', en: 'Search', color: '#1ed760', art: withBase('art/UK.webp') },
-  { label: 'Álbumes', en: 'Albums', color: '#5656be', art: withBase('art/global.webp') },
+  { label: 'Álbumes', en: 'Albums', color: '#7c7cff', art: withBase('art/global.webp') },
   { label: 'Playlists', en: 'Playlists', color: '#2a7fff', art: withBase('art/mexico.webp') },
-  { label: 'Descargas', en: 'Downloads', color: '#f0a500', art: withBase('art/spain.webp') },
-  { label: 'Favoritos', en: 'Favourites', color: '#ff6b6b', art: withBase('art/brasil.webp') },
-  { label: 'Artistas', en: 'Artists', color: '#8e5aff', art: withBase('art/argentina.webp') },
+  { label: 'Podcasts', en: 'Podcasts', color: '#f0a500', art: withBase('art/spain.webp') },
+  { label: 'Descargas', en: 'Downloads', color: '#ff6b6b', art: withBase('art/brasil.webp') },
+  { label: 'Jams', en: 'Jams', color: '#c084fc', art: withBase('art/argentina.webp') },
 ];
 
 const results = [
   { title: 'Midnight Drive', artist: 'Neon Coast', art: withBase('art/UK.webp') },
   { title: 'Neon Waves', artist: 'Luz Eléctrica', art: withBase('art/global.webp') },
   { title: 'Sunset Loops', artist: 'Costa Sur', art: withBase('art/spain.webp') },
-];
-
-const playlists = [
-  { title: 'Favoritas', en: 'Favourites', count: 24, art: withBase('art/mexico.webp') },
-  { title: 'Top mixes', en: 'Top mixes', count: 12, art: withBase('art/brasil.webp') },
-  { title: 'Viaje', en: 'Road trip', count: 8, art: withBase('art/argentina.webp') },
 ];
 ---
 
@@ -153,9 +147,13 @@ const playlists = [
               <div class="mt-3 flex gap-1.5">
                 {sources.map((source) => <span class="h-1.5 flex-1 rounded-full" style={`background:${source.color}`}></span>)}
               </div>
-              <p class="mt-auto pb-3 text-center text-[12px] font-extrabold tracking-[-0.03em] text-white" data-en="All in one place">
-                Todo en un solo lugar
-              </p>
+              <div class="mt-auto flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] p-2">
+                <span class="grid h-7 w-7 place-items-center rounded-lg bg-app-primary text-[10px] text-black">♪</span>
+                <span class="min-w-0 flex-1">
+                  <span class="block truncate text-[10px] font-bold text-white" data-en="All in one place">Todo en un solo lugar</span>
+                  <span class="block text-[8px] text-white/45" data-en="Songs, albums, podcasts, Jams…">Canciones, álbumes, podcasts, Jams…</span>
+                </span>
+              </div>
               <div class="phone-tabbar">
                 <span class="text-app-primary-bright">Inicio</span><span>Buscar</span><span>Biblioteca</span><span>Crear</span>
               </div>
@@ -165,7 +163,8 @@ const playlists = [
               <p class="mt-4 text-[10px] text-white/50" data-en="Search">Buscar</p>
               <div class="mt-2 flex items-center gap-2 rounded-full border border-app-primary/50 bg-white/5 px-3 py-2">
                 <span class="text-app-primary-bright">⌕</span>
-                <span class="text-[10px] text-white/80" data-en="midnight drive">midnight drive</span>
+                <span class="min-w-0 flex-1 truncate text-[10px] text-white/80">suelta gatita suelta</span>
+                <span class="text-[11px] text-app-primary-bright">🎙</span>
               </div>
               <div class="mt-4 space-y-3">
                 {
@@ -187,29 +186,23 @@ const playlists = [
             </div>
 
             <div class="story-screen" data-story-screen>
-              <p class="mt-4 text-[11px] font-extrabold text-white" data-en="Your playlists">Tus playlists</p>
-              <div class="mt-3 flex gap-1.5">
-                <span class="rounded-full bg-app-primary px-2.5 py-1 text-[9px] font-bold text-black" data-en="All">Todo</span>
-                <span class="rounded-full bg-white/10 px-2.5 py-1 text-[9px] text-white/60" data-en="Favourites">Favoritas</span>
+              <p class="mt-4 text-[10px] text-white/50" data-en="Lyrics">Letras</p>
+              <div class="mt-2 flex gap-1.5">
+                <span class="rounded-full bg-app-primary px-2 py-0.5 text-[8px] font-bold text-black" data-en="Synced">Sincronizada</span>
+                <span class="rounded-full bg-white/10 px-2 py-0.5 text-[8px] text-white/60" data-en="Default">Predeterminada</span>
               </div>
-              <div class="mt-4 space-y-2">
-                {
-                  playlists.map((list) => (
-                    <div class="flex items-center gap-2 rounded-lg bg-white/5 p-2">
-                      <img src={list.art} alt="" class="h-9 w-9 rounded object-cover" />
-                      <span class="min-w-0 flex-1 truncate text-[10px] font-semibold text-white" data-en={list.en}>
-                        {list.title}
-                      </span>
-                      <span class="text-[9px] text-white/40">{list.count}</span>
-                    </div>
-                  ))
-                }
+              <div class="story-lyrics">
+                <p class="dim">Se apagan las luces de la ciudad</p>
+                <p class="active">y tu voz vuelve a sonar</p>
+                <p class="dim">como si nadie más estuviera aquí</p>
+                <p class="dim">y el tiempo se detiene</p>
               </div>
-              <div class="mt-3 flex items-center gap-2 rounded-lg border border-dashed border-white/20 p-2">
-                <span class="grid h-7 w-7 place-items-center rounded-md bg-app-primary text-xs text-black">+</span>
-                <span class="text-[10px] font-semibold text-white" data-en="New playlist">Nueva playlist</span>
+              <div class="story-lyrics-meta mt-auto">
+                <span>−0.5 s</span>
+                <span data-en="Tap to calibrate">Calibrar</span>
+                <span data-en="Full screen">Pantalla completa</span>
               </div>
-              <div class="phone-tabbar mt-auto">
+              <div class="phone-tabbar">
                 <span>Inicio</span><span>Buscar</span><span class="text-app-primary-bright">Biblioteca</span><span>Crear</span>
               </div>
             </div>
@@ -228,10 +221,17 @@ const playlists = [
                   ))
                 }
               </div>
-              <div class="mt-auto mb-3 flex items-center gap-2 rounded-xl bg-white/10 p-2">
-                <img src={results[0].art} alt="" class="h-8 w-8 rounded-md object-cover" />
-                <span class="min-w-0 flex-1 truncate text-[10px] font-semibold text-white">Midnight Drive</span>
-                <span class="grid h-7 w-7 place-items-center rounded-full bg-app-primary-bright text-[10px] text-black">▶</span>
+              <div class="mt-auto flex flex-col gap-2">
+                <div class="flex items-center gap-2 rounded-xl border border-app-primary/30 bg-app-primary/10 p-2">
+                  <span class="grid h-7 w-7 place-items-center rounded-lg bg-app-primary text-[10px] text-black">♫</span>
+                  <span class="min-w-0 flex-1 truncate text-[9px] font-bold text-white" data-en="Live Jam · 4 friends listening">Jam en vivo · 4 amigos escuchando</span>
+                  <i class="h-2 w-2 rounded-full bg-app-primary-bright"></i>
+                </div>
+                <div class="flex items-center gap-2 rounded-xl bg-white/10 p-2">
+                  <img src={results[0].art} alt="" class="h-8 w-8 rounded-md object-cover" />
+                  <span class="min-w-0 flex-1 truncate text-[10px] font-semibold text-white">Midnight Drive</span>
+                  <span class="grid h-7 w-7 place-items-center rounded-full bg-app-primary-bright text-[10px] text-black">▶</span>
+                </div>
               </div>
               <div class="phone-tabbar">
                 <span class="text-app-primary-bright">Inicio</span><span>Buscar</span><span>Biblioteca</span><span>Crear</span>

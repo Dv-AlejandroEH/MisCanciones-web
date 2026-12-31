@@ -9,12 +9,13 @@ import targzIcon from '../../assets/targz.svg?url';
 import tuxIcon from '../../assets/tux.svg?url';
 import ubuntuIcon from '../../assets/ubuntu.svg?url';
 
-const apkName = 'MisCanciones-2.0.1-android.apk';
+const androidOption = downloadOptions.find((option) => option.id === 'android')!;
+const androidTvOption = downloadOptions.find((option) => option.id === 'android-tv')!;
+const apkName = androidOption.file;
 const setupOption = downloadOptions.find((option) => option.id === 'windows-setup')!;
 const appImageOption = downloadOptions.find((option) => option.id === 'appimage')!;
 const appImageCommand = appImageOption.command ?? '';
 
-const androidTvOption = downloadOptions.find((option) => option.id === 'android-tv')!;
 const windowsCards = downloadOptions.filter((option) => option.group === 'windows');
 
 const linuxBadges: Partial<Record<DownloadId, string>> = {
@@ -30,6 +31,7 @@ const recommendChips = linuxCards;
 
 const tabs = [
   { id: 'android', label: 'Android', en: 'Android', icon: 'android' },
+  { id: 'android-tv', label: 'Android TV', en: 'Android TV', icon: 'tv' },
   { id: 'windows', label: 'Windows', en: 'Windows', icon: 'windows' },
   { id: 'linux', label: 'Linux', en: 'Linux', icon: 'linux' },
   { id: 'web', label: 'Web', en: 'Web', icon: 'web' },
@@ -78,6 +80,13 @@ const iconHtml = (key: string): string =>
 
 const copyIcon =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
+
+const tvChecks = [
+  { es: 'Android TV / Google TV con mando a distancia', en: 'Android TV / Google TV with remote control' },
+  { es: 'Inicio de sesión con QR desde el móvil', en: 'Sign in with a QR from your phone' },
+  { es: 'Letras a pantalla completa y vista para salón', en: 'Full-screen lyrics and a living-room layout' },
+  { es: 'Actualizaciones propias del APK de TV', en: 'Its own TV APK updates' },
+];
 ---
 
 <section id="descargas" class="downloads-section" data-downloads>
@@ -87,9 +96,15 @@ const copyIcon =
     <header class="downloads-header" data-reveal>
       <div class="max-w-3xl">
         <span class="section-kicker" data-en={`Downloads · v${app.version}`}>Descargas · v{app.version}</span>
-        <h2 class="section-title-dark" data-en="Your platform, one click.">Tu plataforma,<br /><span class="text-app-primary-bright">un clic.</span></h2>
-        <p class="downloads-lead" data-en="The same music player for Android, Android TV, Windows, Linux and your browser. Pick a format and download: no account, no card, no subscription.">
-          El mismo reproductor para Android, Android TV, Windows, Linux y tu navegador. Elige tu formato y descarga: sin cuenta, sin tarjeta y sin suscripción.
+        <h2 class="section-title-dark">
+          <span data-en="Your platform,">Tu plataforma,</span><br />
+          <span class="text-app-primary-bright" data-en="one click.">un clic.</span>
+        </h2>
+        <p
+          class="downloads-lead"
+          data-en="The same music player for Android, Android TV / Google TV, Windows, Linux and your browser. Pick a format and download: no account, no card, no mandatory subscription."
+        >
+          El mismo reproductor para Android, Android TV / Google TV, Windows, Linux y tu navegador. Elige tu formato y descarga: sin cuenta, sin tarjeta y sin suscripción obligatoria.
         </p>
       </div>
 
@@ -100,6 +115,15 @@ const copyIcon =
         </a>
       </div>
     </header>
+
+    <div class="download-platform-strip" data-reveal aria-label="Plataformas compatibles">
+      <span class="download-platform-chip"><span class="download-tab-icon" set:html={iconHtml('android')} /><span>Android</span></span>
+      <span class="download-platform-chip"><span class="download-tab-icon" set:html={iconHtml('tv')} /><span>Android TV · Google TV</span></span>
+      <span class="download-platform-chip"><span class="download-tab-icon" set:html={iconHtml('web')} /><span>Android Auto</span></span>
+      <span class="download-platform-chip"><span class="download-tab-icon" set:html={iconHtml('windows')} /><span>Windows</span></span>
+      <span class="download-platform-chip"><span class="download-tab-icon" set:html={iconHtml('linux')} /><span>Linux</span></span>
+      <span class="download-platform-chip"><span class="download-tab-icon" set:html={iconHtml('web')} /><span>Web</span></span>
+    </div>
 
     <div class="download-console" data-reveal>
       <div class="download-tabs" role="tablist" aria-label="Plataformas / Platforms">
@@ -133,12 +157,14 @@ const copyIcon =
             <div class="download-feature-copy">
               <span class="download-feature-badge" data-en="For phones & tablets">Para móvil y tablet</span>
               <h3 data-en="Install the APK on Android">Instala el APK en Android</h3>
-              <p data-en="One file, no store, no account. Allow installation from unknown sources, open the APK and you're in.">
-                Un solo archivo, sin tienda y sin cuenta. Permite instalaciones de fuentes desconocidas, abre el APK y listo.
+              <p
+                data-en="One file, no store, no account. Allow installation from unknown sources, open the APK and you're in. Includes Android Auto and voice search."
+              >
+                Un solo archivo, sin tienda y sin cuenta. Permite instalaciones de fuentes desconocidas, abre el APK y listo. Incluye Android Auto y búsqueda por voz.
               </p>
               <div class="download-actions">
-                <a href={downloads.files.android} download="MisCanciones.apk" class="cta-pill download-primary">
-                  <span aria-hidden="true">↓</span><span data-en="Download APK · 196 MB">Descargar APK · 196 MB</span>
+                <a href={downloads.files.android} download={androidOption.file} class="cta-pill download-primary">
+                  <span aria-hidden="true">↓</span><span data-en={`Download APK · ${androidOption.size}`}>Descargar APK · {androidOption.size}</span>
                 </a>
                 <a href={downloads.checksumUrl} target="_blank" rel="noopener" class="download-secondary">
                   <span data-en="Verify SHA-256">Verificar SHA-256</span><span aria-hidden="true">↗</span>
@@ -146,8 +172,9 @@ const copyIcon =
               </div>
               <ul class="download-checks">
                 <li data-en="Android 8.0 or newer">Android 8.0 o superior</li>
+                <li data-en="Includes Android Auto and voice search">Incluye Android Auto y búsqueda por voz</li>
                 <li data-en="Works offline once installed">Funciona sin conexión tras instalar</li>
-                <li data-en="Free forever">Gratis para siempre</li>
+                <li data-en="Free to start · optional Premium">Gratis para empezar · Premium opcional</li>
               </ul>
             </div>
             <div class="download-feature-art download-art-android" aria-hidden="true">
@@ -157,37 +184,67 @@ const copyIcon =
             </div>
           </article>
 
-          <div class="download-section-label">
-            <span data-en="Also on your TV">También en tu televisor</span>
-            <span class="download-section-line" aria-hidden="true"></span>
-            <span class="download-section-count">Android TV</span>
-          </div>
-
-          <div class="download-grid">
-            <article class="download-card" data-download-card={androidTvOption.id}>
-              <div class="download-card-head">
-                <span class="download-card-icon" set:html={iconHtml(androidTvOption.icon)} />
-                <span class="download-card-badge">Android TV</span>
-              </div>
-              <h3 data-en={androidTvOption.titleEn}>{androidTvOption.titleEs}</h3>
-              <p data-en={androidTvOption.descriptionEn}>{androidTvOption.descriptionEs}</p>
-              <span class="download-card-file">{androidTvOption.file}</span>
-              <div class="download-card-meta">
-                <span class="download-card-format">{androidTvOption.format}</span>
-                <span>{androidTvOption.size}</span>
-              </div>
-              <div class="download-card-actions">
-                <a href={androidTvOption.href} download={androidTvOption.file} class="download-card-button">
-                  <span data-en="Download">Descargar</span><span aria-hidden="true">↓</span>
-                </a>
-              </div>
-            </article>
+          <div class="download-tv-promo">
+            <span class="download-tv-promo-icon" set:html={iconHtml('tv')} aria-hidden="true" />
+            <div class="min-w-0 flex-1">
+              <strong data-en="Also on Android TV / Google TV">También en Android TV / Google TV</strong>
+              <p data-en="Dedicated living-room app with remote-control navigation, full-screen lyrics and QR sign-in from your phone.">
+                App propia para el salón con navegación por mando, letras a pantalla completa e inicio de sesión por QR desde el móvil.
+              </p>
+            </div>
+            <button type="button" data-download-jump="android-tv" class="download-secondary">
+              <span data-en="TV APK">APK para TV</span> →
+            </button>
           </div>
 
           <div class="download-alt-row">
             <span data-en="Looking for another platform?">¿Buscas otra plataforma?</span>
             <button type="button" data-download-jump="windows"><span data-en="Download for Windows">Descargar para Windows</span> →</button>
             <button type="button" data-download-jump="linux"><span data-en="Download for Linux">Descargar para Linux</span> →</button>
+            <a href={app.webUrl} target="_blank" rel="noopener"><span data-en="Open web app">Abrir app web</span> →</a>
+          </div>
+        </div>
+
+        <!-- Android TV -->
+        <div
+          class="download-panel"
+          id="download-panel-android-tv"
+          data-download-panel="android-tv"
+          role="tabpanel"
+          hidden
+        >
+          <article class="download-feature download-feature-tv">
+            <div class="download-feature-copy">
+              <span class="download-feature-badge" data-en="For your TV">Para tu televisor</span>
+              <h3 data-en={androidTvOption.featureTitleEn}>{androidTvOption.featureTitleEs}</h3>
+              <p data-en={androidTvOption.featureTextEn}>{androidTvOption.featureTextEs}</p>
+              <div class="download-actions">
+                <a href={androidTvOption.href} download={androidTvOption.file} class="cta-pill download-primary">
+                  <span aria-hidden="true">↓</span>
+                  <span data-en={`Download TV APK · ${androidTvOption.size}`}>Descargar APK para TV · {androidTvOption.size}</span>
+                </a>
+                <a href={downloads.checksumUrl} target="_blank" rel="noopener" class="download-secondary">
+                  <span data-en="Verify SHA-256">Verificar SHA-256</span><span aria-hidden="true">↗</span>
+                </a>
+              </div>
+              <ul class="download-checks">
+                {tvChecks.map((check) => (
+                  <li data-en={check.en}>{check.es}</li>
+                ))}
+              </ul>
+            </div>
+            <div class="download-feature-art download-art-tv" aria-hidden="true">
+              <div class="download-art-orbit"></div>
+              <span class="download-art-icon" set:html={iconHtml('tv')}></span>
+              <span class="download-tv-keys"><i>◀</i><i>OK</i><i>▶</i></span>
+              <span class="download-art-file">{androidTvOption.file}</span>
+            </div>
+          </article>
+
+          <div class="download-alt-row">
+            <span data-en="Also in your pocket">También en tu móvil</span>
+            <button type="button" data-download-jump="android"><span data-en="Download Android APK">Descargar APK de Android</span> →</button>
+            <button type="button" data-download-jump="windows"><span data-en="Download for Windows">Descargar para Windows</span> →</button>
             <a href={app.webUrl} target="_blank" rel="noopener"><span data-en="Open web app">Abrir app web</span> →</a>
           </div>
         </div>
@@ -221,7 +278,7 @@ const copyIcon =
               <p data-en={setupOption.featureTextEn}>{setupOption.featureTextEs}</p>
               <div class="download-actions">
                 <a href={setupOption.href} download={setupOption.file} class="cta-pill download-primary">
-                  <span aria-hidden="true">↓</span><span data-en="Download .exe installer · 114 MB">Descargar instalador .exe · 114 MB</span>
+                  <span aria-hidden="true">↓</span><span data-en={`Download .exe installer · ${setupOption.size}`}>Descargar instalador .exe · {setupOption.size}</span>
                 </a>
                 <a href={downloads.checksumUrl} target="_blank" rel="noopener" class="download-secondary">
                   <span data-en="Verify SHA-256">Verificar SHA-256</span><span aria-hidden="true">↗</span>
@@ -229,8 +286,8 @@ const copyIcon =
               </div>
               <ul class="download-checks">
                 <li data-en="Windows 10 and 11, 64-bit">Windows 10 y 11 de 64 bits</li>
-                <li data-en="No account or subscription needed">Sin cuenta ni suscripción</li>
-                <li data-en="Removable from Windows settings">Desinstalable desde Windows</li>
+                <li data-en="RIGHT NOW panel, system media controls and synced volume">Panel RIGHT NOW, controles multimedia del sistema y volumen sincronizado</li>
+                <li data-en="Immersive full-screen lyrics with Esc to go back">Letras inmersivas a pantalla completa con Esc para volver</li>
               </ul>
             </div>
             <div class="download-feature-art download-art-windows" aria-hidden="true">
@@ -274,6 +331,8 @@ const copyIcon =
 
           <div class="download-alt-row">
             <span data-en="Looking for another platform?">¿Buscas otra plataforma?</span>
+            <button type="button" data-download-jump="android"><span data-en="Download for Android">Descargar para Android</span> →</button>
+            <button type="button" data-download-jump="android-tv"><span data-en="Download for Android TV">Descargar para Android TV</span> →</button>
             <button type="button" data-download-jump="linux"><span data-en="Download for Linux">Descargar para Linux</span> →</button>
             <a href={app.webUrl} target="_blank" rel="noopener"><span data-en="Open web app">Abrir app web</span> →</a>
           </div>
@@ -287,6 +346,14 @@ const copyIcon =
           role="tabpanel"
           hidden
         >
+          <p class="download-version-note">
+            <span
+              data-en={`Linux packages are on v${downloads.linuxVersion}; the rest of the platforms are on v${app.version}.`}
+            >
+              Los paquetes Linux están en la v{downloads.linuxVersion}; el resto de plataformas en la v{app.version}.
+            </span>
+          </p>
+
           <div class="download-recommend-row">
             <span class="download-recommend-title" data-en="Choose your system">Elige tu sistema</span>
             <div class="download-chips" role="group" aria-label="Sistema / System">
@@ -315,6 +382,10 @@ const copyIcon =
                 </button>
               </div>
               <code class="download-feature-command" data-feature-command>{appImageCommand}</code>
+              <ul class="download-checks">
+                <li data-en="MPRIS media controls, immersive lyrics and video">Controles multimedia MPRIS, letras inmersivas y vídeo</li>
+                <li data-en="Volume persistent and synced with Windows and Web">Volumen persistente y sincronizado con Windows y Web</li>
+              </ul>
             </div>
             <div class="download-feature-art download-art-linux" aria-hidden="true">
               <div class="download-art-orbit"></div>
@@ -379,8 +450,10 @@ const copyIcon =
             <div class="download-feature-copy">
               <span class="download-feature-badge" data-en="No installation needed">Sin instalar nada</span>
               <h3 data-en="Open Mis Canciones in your browser">Abre Mis Canciones en el navegador</h3>
-              <p data-en="The full app, always up to date. Sign in, search your music and keep your playlists in sync.">
-                La app completa, siempre actualizada. Entra, busca tu música y mantén tus playlists sincronizadas.
+              <p
+                data-en="The full app, always up to date: same library, lyrics, Jams, Mixer, media controls and synced volume. Works in modern browsers on Windows, macOS, Linux, Android and iOS."
+              >
+                La app completa, siempre actualizada: misma biblioteca, letras, Jams, Mixer, controles multimedia y volumen sincronizado. Funciona en navegadores modernos de Windows, macOS, Linux, Android e iOS.
               </p>
               <div class="download-actions">
                 <a href={app.webUrl} target="_blank" rel="noopener" class="cta-pill download-primary">
@@ -391,7 +464,7 @@ const copyIcon =
                 </button>
               </div>
               <ul class="download-checks">
-                <li data-en="Works on Windows, macOS and Linux">Funciona en Windows, macOS y Linux</li>
+                <li data-en="Works on Windows, macOS, Linux, Android and iOS browsers">Funciona en navegadores de Windows, macOS, Linux, Android e iOS</li>
                 <li data-en="Same library as the native app">La misma biblioteca que la app nativa</li>
                 <li data-en="No download required">Sin descargas</li>
               </ul>
@@ -399,7 +472,7 @@ const copyIcon =
             <div class="download-feature-art download-art-web" aria-hidden="true">
               <div class="download-art-orbit"></div>
               <span class="download-art-icon" set:html={iconHtml('web')}></span>
-              <span class="download-art-file">mis-canciones.web</span>
+              <span class="download-art-file">app web · sin instalar</span>
             </div>
           </article>
         </div>
@@ -407,10 +480,10 @@ const copyIcon =
     </div>
 
     <p class="downloads-footnote" data-reveal>
-      <span data-en="All files are free and verified with SHA-256.">Todos los archivos son gratuitos y están verificados con SHA-256.</span>
+      <span data-en="All files are free to download and verified with SHA-256.">Todos los archivos son gratuitos y están verificados con SHA-256.</span>
       <a href={downloads.checksumUrl} target="_blank" rel="noopener"><span data-en="Download checksums">Descargar checksums</span> ↗</a>
       <a href={downloads.linuxChecksumUrl} target="_blank" rel="noopener"><span data-en="Linux SHA-256 checksums">Checksums SHA-256 de Linux</span> ↗</a>
-      <span data-en={`macOS and iOS builds are not included in v${app.version}.`}>Las versiones macOS e iOS no están incluidas en v{app.version}.</span>
+      <span data-en="No native macOS or iOS build yet: use the web app in your browser.">Aún no hay app nativa para macOS ni iOS: usa la app web en tu navegador.</span>
     </p>
   </div>
 </section>

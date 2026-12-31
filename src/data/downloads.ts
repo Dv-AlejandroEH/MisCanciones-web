@@ -48,6 +48,7 @@ export interface DownloadOption {
 
 export const downloads = {
   version: '2.0.1',
+  linuxVersion: '1.2.0',
   tag: 'v2.0.1',
   releaseUrl: 'https://github.com/Dv-AlejandroEH/MisCanciones-web/releases/tag/v2.0.1',
   checksumUrl: `${androidReleaseBase}SHA256SUMS.txt`,
@@ -75,8 +76,8 @@ export const downloadOptions: DownloadOption[] = [
     icon: 'android',
     titleEs: 'Android',
     titleEn: 'Android',
-    descriptionEs: 'APK para móviles y tablets.',
-    descriptionEn: 'APK for phones and tablets.',
+    descriptionEs: 'APK para móviles y tablets. Incluye Android Auto y búsqueda por voz.',
+    descriptionEn: 'APK for phones and tablets. Includes Android Auto and voice search.',
     labelEs: 'Descargar APK',
     labelEn: 'Download APK',
     detailEs: 'Android · directo',
@@ -94,8 +95,8 @@ export const downloadOptions: DownloadOption[] = [
     icon: 'tv',
     titleEs: 'Android TV / Google TV',
     titleEn: 'Android TV / Google TV',
-    descriptionEs: 'APK para televisores con mando a distancia.',
-    descriptionEn: 'APK for TVs with remote control.',
+    descriptionEs: 'App propia para televisores, pensada para el mando a distancia.',
+    descriptionEn: 'Dedicated TV app built for remote-control navigation.',
     labelEs: 'Descargar APK para TV',
     labelEn: 'Download TV APK',
     detailEs: 'Android TV · directo',
@@ -106,6 +107,12 @@ export const downloadOptions: DownloadOption[] = [
     size: '196 MB',
     file: 'MisCanciones-2.0.1-tv.apk',
     href: downloads.files.androidTv,
+    featureTitleEs: 'Mis Canciones en tu televisor',
+    featureTitleEn: 'Mis Canciones on your TV',
+    featureTextEs:
+      'Interfaz de salón con mando a distancia, letras a pantalla completa, inicio de sesión escaneando un QR desde el móvil y actualizaciones propias.',
+    featureTextEn:
+      'Living-room interface with remote-control navigation, full-screen lyrics, sign-in by scanning a QR from your phone and its own updates.',
   },
   {
     id: 'windows-setup',
@@ -350,8 +357,8 @@ export const downloadOptions: DownloadOption[] = [
     icon: 'web',
     titleEs: 'App web',
     titleEn: 'Web app',
-    descriptionEs: 'Sin instalar, siempre actualizada.',
-    descriptionEn: 'No install, always up to date.',
+    descriptionEs: 'Sin instalar, siempre actualizada, en cualquier navegador moderno.',
+    descriptionEn: 'No install, always up to date, in any modern browser.',
     labelEs: 'Abrir app web',
     labelEn: 'Open web app',
     detailEs: 'Navegador · sin instalar',
@@ -364,8 +371,10 @@ export const downloadOptions: DownloadOption[] = [
     href: 'https://dv-alejandroeh.github.io/MisCanciones/',
     featureTitleEs: 'Abre Mis Canciones en el navegador',
     featureTitleEn: 'Open Mis Canciones in your browser',
-    featureTextEs: 'La app completa, siempre actualizada. Entra, busca tu música y mantén tus playlists sincronizadas.',
-    featureTextEn: 'The full app, always up to date. Sign in, search your music and keep your playlists in sync.',
+    featureTextEs:
+      'La app completa sin instalar nada: misma biblioteca, letras, Jams, Mixer, controles multimedia y volumen sincronizado. Funciona en Windows, macOS, Linux, Android e iOS.',
+    featureTextEn:
+      'The full app with nothing to install: same library, lyrics, Jams, Mixer, media controls and synced volume. Works on Windows, macOS, Linux, Android and iOS.',
     external: true,
   },
 ];

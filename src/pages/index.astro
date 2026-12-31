@@ -3,13 +3,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import Dock from '../components/Dock.astro';
 import Hero from '../components/Hero.astro';
+import FeatureMarquee from '../components/FeatureMarquee.astro';
 import Downloads from '../components/Downloads.astro';
 import BentoGrid from '../components/BentoGrid.astro';
+import Devices from '../components/Devices.astro';
 import Scrollytelling from '../components/Scrollytelling.astro';
 import InteractiveDemo from '../components/InteractiveDemo.astro';
+import Faq from '../components/Faq.astro';
 import Community from '../components/Community.astro';
 import Footer from '../components/Footer.astro';
 import { app, downloads } from '../data/app';
+import { faqs } from '../data/faqs';
 import { withBase, appHref } from '../utils/assets';
 
 const site = Astro.site ?? new URL(Astro.url.origin);
@@ -22,20 +26,44 @@ const structuredData = {
   '@type': 'SoftwareApplication',
   name: app.name,
   applicationCategory: 'MusicApplication',
-  operatingSystem: 'Android, Windows, Linux, Web',
+  operatingSystem: 'Android, Android TV, Android Auto, Windows, Linux, Web',
   description: `${app.description} ${app.valueProposition}`,
   url: app.webUrl,
   downloadUrl: [...new Set([apkUrl, ...Object.values(downloads.files)])],
   softwareVersion: app.version,
   image: imageUrl,
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'EUR',
+    description: 'Free plan; optional Premium 0.99 EUR/month',
+  },
   featureList: [
-    'Búsqueda de canciones, artistas, álbumes y podcasts',
-    'Biblioteca personal y playlists',
-    'Escucha sin conexión',
-    'Interfaz en español e inglés',
+    'Búsqueda de canciones, artistas, álbumes y podcasts con búsqueda por voz',
+    'Letras sincronizadas con dos opciones, ajuste de ±0,5 s y pantalla completa',
+    'Mixer para crear mezclas con puntos de entrada/salida y fundidos',
+    'Jams en vivo con cola colaborativa y reacciones',
+    'Amigos por código o QR, playlists compartidas y colaborativas y mixes sociales',
+    'Control de la reproducción en otros dispositivos por red local o conexión remota',
+    'Android TV / Google TV con app propia, mando a distancia y login por QR',
+    'Android Auto con cola, favoritos, perfiles de artistas y búsqueda por voz',
+    'Vídeo en la carátula, crossfade de 0 a 12 s y mini reproductor deslizable',
+    'Escucha sin conexión, podcasts, portadas animadas y paquetes de portadas',
+    '8 temas de color y 12 idiomas',
+    'Controles multimedia del sistema, notificación con Me gusta y modo de reproducción',
+    'Gratis con anuncio diario o MisCoins; Premium opcional con Stripe por 0,99 €/mes',
   ],
   author: { '@type': 'Organization', name: app.name, url: siteUrl },
+};
+
+const faqStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
 };
 ---
 
@@ -44,13 +72,17 @@ const structuredData = {
   description={app.valueProposition}
   structuredData={structuredData}
 >
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqStructuredData)} />
   <Navbar />
   <main>
     <Hero />
+    <FeatureMarquee />
     <Downloads />
     <BentoGrid />
+    <Devices />
     <Scrollytelling />
     <InteractiveDemo />
+    <Faq />
     <Community />
   </main>
   <Footer />

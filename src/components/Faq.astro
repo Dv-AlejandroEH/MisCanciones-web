@@ -1,0 +1,33 @@
+---
+import { faqs } from '../data/faqs';
+---
+
+<section id="faq" class="faq-section light-zone">
+  <div class="mx-auto max-w-4xl px-5 py-24 sm:px-8">
+    <div class="text-center" data-reveal>
+      <span class="section-kicker section-kicker-light" data-en="Frequently asked questions">Preguntas frecuentes</span>
+      <h2 class="faq-title">
+        <span data-en="Everything you need to know">Todo lo que necesitas saber</span>
+      </h2>
+      <p class="faq-lead" data-en="Free playback, accounts, Android TV and Android Auto, offline listening, devices, MisCoins and Premium.">
+        Reproducción gratis, cuentas, Android TV y Android Auto, escucha sin conexión, dispositivos, MisCoins y Premium.
+      </p>
+    </div>
+
+    <div class="faq-list" data-reveal>
+      {
+        faqs.map((item) => (
+          <details class="faq-item">
+            <summary>
+              <span data-en={item.qEn}>{item.q}</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <p>
+              <span data-en={item.aEn}>{item.a}</span>
+            </p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,112 +1,330 @@
 ---
 import { withBase } from '../utils/assets';
-import PhoneFrame from './PhoneFrame.astro';
 import Spotlight from './Spotlight.astro';
+
+const themeSwatches = [
+  { name: 'Clásico', color: '#1db954' },
+  { name: 'Medianoche', color: '#3b82f6' },
+  { name: 'Aurora', color: '#a855f7' },
+  { name: 'Brasa', color: '#f97316' },
+  { name: 'Rosa neón', color: '#ec4899' },
+  { name: 'Océano', color: '#06b6d4' },
+  { name: 'Ámbar', color: '#f59e0b' },
+  { name: 'Cereza', color: '#ef4444' },
+];
+
+const languages = ['ES', 'EN', 'PT', 'FR', 'DE', 'IT', '日本語', '한국어', '中文', 'RU', 'TR', 'ID'];
 ---
 
-<section id="caracteristicas" class="bento-section">
+<section id="funciones" class="bento-section">
   <div class="mx-auto max-w-7xl px-5 sm:px-8">
     <div class="max-w-3xl" data-reveal>
-      <span class="section-kicker" data-en="Everything you love, inside the app">Todo lo que te encanta, dentro de la app</span>
-      <h2 class="section-title-dark" data-en="One app. Every song.">Una app.<br />Todas tus canciones.</h2>
+      <span class="section-kicker" data-en="Everything you can do">Todo lo que puedes hacer</span>
+      <h2 class="section-title-dark">
+        <span data-en="Much more than">Mucho más que</span><br />
+        <span class="text-app-primary-bright" data-en="a music player.">un reproductor.</span>
+      </h2>
+      <p class="section-lead" data-en="Search, lyrics, Jams, Mixer, friends, devices, themes and offline listening. All the new features of version 2.0 in one free app.">
+        Búsqueda, letras, Jams, Mixer, amigos, dispositivos, temas y escucha sin conexión. Todas las novedades de la versión 2.0 en una sola app gratuita.
+      </p>
     </div>
 
     <div class="bento-grid" data-bento>
-      <!-- Fila 1 -->
-      <article class="bento-card bento-lg" data-reveal>
+      <!-- Fila 1: búsqueda + letras -->
+      <article class="bento-card bento-span-3 bento-search" data-reveal>
         <Spotlight />
-        <span class="bento-arrow" aria-hidden="true">↗</span>
-        <span class="bento-kicker" data-en="Search">Búsqueda</span>
-        <h3 class="bento-title" data-en="Find it in seconds">Encuentra en segundos</h3>
-        <p class="bento-text" data-en="Songs, artists, albums and podcasts. Typos included.">Canciones, artistas, álbumes y podcasts. También con errores tipográficos.</p>
-        <PhoneFrame data-parallax="-0.04" class="bento-phone bento-phone-left" label="Búsqueda en Mis Canciones">
-          <div class="phone-status"><span>9:41</span><span>▮▮▮</span></div>
-          <div class="mt-5 rounded-full border border-app-primary/50 bg-white/5 px-3 py-2 text-[10px] text-white/70">midnight drive</div>
-          <div class="mt-4 space-y-2.5">
-            <div class="flex items-center gap-2"><img src={withBase('art/UK.webp')} alt="" class="h-8 w-8 rounded object-cover" /><span class="text-[10px] text-white">Midnight Drive</span></div>
-            <div class="flex items-center gap-2"><img src={withBase('art/global.webp')} alt="" class="h-8 w-8 rounded object-cover" /><span class="text-[10px] text-white">Neon Waves</span></div>
+        <span class="bento-kicker" data-en="Search & voice">Búsqueda y voz</span>
+        <h3 class="bento-title" data-en="Find any song in seconds">Encuentra cualquier canción en segundos</h3>
+        <p
+          class="bento-text"
+          data-en="Songs, artists, albums and podcasts, even with typos, symbols or stylised titles. Tap the mic and say what you want to hear."
+        >
+          Canciones, artistas, álbumes y podcasts, incluso con errores tipográficos, símbolos o títulos estilizados. Pulsa el micrófono y di lo que quieres escuchar.
+        </p>
+        <div class="feature-mock search-mock" aria-hidden="true">
+          <div class="mock-search-bar">
+            <span class="mock-search-icon">⌕</span>
+            <span class="min-w-0 flex-1 truncate">$uelta gatita $uelta</span>
+            <span class="mock-mic">🎙</span>
           </div>
-        </PhoneFrame>
-      </article>
-
-      <article class="bento-card bento-lg" data-reveal>
-        <Spotlight />
-        <span class="bento-arrow" aria-hidden="true">↗</span>
-        <span class="bento-kicker" data-en="Playlists">Playlists</span>
-        <h3 class="bento-title" data-en="Order it your way">Ordénalo a tu manera</h3>
-        <p class="bento-text" data-en="Create lists, save favourites and shape your library.">Crea listas, guarda favoritos y da forma a tu biblioteca.</p>
-        <span data-parallax="0.05" class="float-pill float-pill-a">+ Favoritos</span>
-        <span data-parallax="0.1" class="float-pill float-pill-b">✓ Guardado</span>
-        <span data-parallax="0.08" class="float-pill float-pill-c">Nueva playlist</span>
-        <PhoneFrame data-parallax="-0.05" class="bento-phone bento-phone-right" label="Playlists de Mis Canciones">
-          <div class="phone-status"><span>9:41</span><span>▮▮▮</span></div>
-          <p class="mt-5 text-sm font-extrabold text-white" data-en="Created by you">Creadas por ti</p>
-          <div class="mt-3 space-y-2">
-            <div class="flex items-center gap-2 rounded-lg bg-white/5 p-2"><img src={withBase('art/spain.webp')} alt="" class="h-8 w-8 rounded object-cover" /><span class="text-[10px] text-white">Favoritas</span></div>
-            <div class="flex items-center gap-2 rounded-lg bg-white/5 p-2"><img src={withBase('art/mexico.webp')} alt="" class="h-8 w-8 rounded object-cover" /><span class="text-[10px] text-white">Top mixes</span></div>
+          <div class="mock-search-row is-lead">
+            <img src={withBase('art/global.webp')} alt="" />
+            <span class="min-w-0 flex-1">
+              <strong>Artista</strong>
+              <small>Omar Courtz · This Is</small>
+            </span>
+            <span class="mock-pill">Perfil</span>
           </div>
-        </PhoneFrame>
-      </article>
-
-      <!-- Fila 2 -->
-      <article class="bento-card bento-live" data-reveal>
-        <Spotlight />
-        <span class="bento-kicker" data-en="Live library">Biblioteca viva</span>
-        <p class="live-type">SIEMPRE<br />CONTIGO</p>
-        <span class="bento-foot" data-en="Your music updates as you listen">Tu música se actualiza mientras escuchas</span>
-      </article>
-
-      <article class="bento-card bento-social" data-reveal>
-        <Spotlight />
-        <span class="bento-kicker" data-en="Made with you">Contigo</span>
-        <div class="social-orbit" aria-hidden="true">
-          <span class="orbit-ring"></span><span class="orbit-ring orbit-ring-2"></span>
-          <img src={withBase('art/global.webp')} alt="" /><img src={withBase('art/brasil.webp')} alt="" /><img src={withBase('art/UK.webp')} alt="" />
-        </div>
-        <span class="active-pill"><i></i><span data-en="Active now">Activo ahora</span></span>
-      </article>
-
-      <article class="bento-card bento-controls" data-reveal>
-        <Spotlight />
-        <span class="bento-kicker" data-en="Playback">Reproducción</span>
-        <PhoneFrame data-parallax="-0.04" class="bento-phone bento-phone-tilt" label="Controles del reproductor">
-          <div class="phone-status"><span>9:41</span><span>▮▮▮</span></div>
-          <div class="mx-auto mt-6 grid h-24 w-24 place-items-center rounded-2xl bg-gradient-to-br from-app-primary via-[#5656be] to-[#ff6b6b] text-3xl text-black">♪</div>
-          <div class="mt-4 flex items-center justify-center gap-3 text-white"><span>◀◀</span><span class="grid h-9 w-9 place-items-center rounded-full bg-app-primary-bright text-black">▶</span><span>▶▶</span></div>
-        </PhoneFrame>
-      </article>
-
-      <!-- Fila 3 -->
-      <article class="bento-card bento-mosaic" data-reveal>
-        <Spotlight />
-        <span class="bento-kicker" data-en="Every mood">Cada momento</span>
-        <div class="mosaic">
-          <span class="mosaic-item mosaic-orange" data-en="Rock">Rock</span>
-          <span class="mosaic-item mosaic-purple" data-en="Chill">Chill</span>
-          <span class="mosaic-item mosaic-green" data-en="Pop">Pop</span>
-          <span class="mosaic-item mosaic-yellow" data-en="Top">Top</span>
-          <span class="mosaic-item mosaic-blue" data-en="Latin">Latín</span>
-          <span class="mosaic-item mosaic-pink" data-en="Podcast">Podcast</span>
+          <div class="mock-search-row">
+            <img src={withBase('art/spain.webp')} alt="" />
+            <span class="min-w-0 flex-1">
+              <strong>$UELTA GATITA $UELTA</strong>
+              <small>Omar Courtz · 3:14</small>
+            </span>
+            <span class="text-app-primary-bright">▸</span>
+          </div>
+          <div class="mock-search-row">
+            <img src={withBase('art/brasil.webp')} alt="" />
+            <span class="min-w-0 flex-1">
+              <strong>Podcast · Historia de una canción</strong>
+              <small>Episodio 24 · 38 min</small>
+            </span>
+            <span class="text-app-primary-bright">▸</span>
+          </div>
+          <div class="mock-chip-row">
+            <span data-en="Canciones">Canciones</span>
+            <span data-en="Artistas">Artistas</span>
+            <span data-en="Álbumes">Álbumes</span>
+            <span data-en="Podcasts">Podcasts</span>
+          </div>
         </div>
       </article>
 
-      <article class="bento-card bento-stories" data-reveal>
+      <article class="bento-card bento-span-3 bento-lyrics" data-reveal>
         <Spotlight />
-        <span class="bento-kicker" data-en="Your year in music">Tu año en música</span>
-        <PhoneFrame data-parallax="-0.05" class="bento-phone bento-phone-stories" label="Resumen de escucha">
-          <div class="phone-status"><span>9:41</span><span>▮▮▮</span></div>
-          <p class="mt-5 text-[10px] uppercase tracking-widest text-app-primary-bright" data-en="Monthly recap">Resumen mensual</p>
-          <div class="mt-3 grid grid-cols-7 gap-1">
-            {Array.from({ length: 21 }, (_, i) => <span class="repeat-cell" style={`--cell-op:${0.25 + ((i * 37) % 70) / 100}`}></span>)}
+        <span class="bento-kicker" data-en="Lyrics">Letras</span>
+        <h3 class="bento-title" data-en="Synced, with two options">Sincronizadas, con dos opciones</h3>
+        <p
+          class="bento-text"
+          data-en="Switch between synced and default lyrics, fine-tune timing by ±0.5 s, calibrate with one tap and go full screen on mobile, desktop or TV."
+        >
+          Cambia entre letra sincronizada y predeterminada, ajusta el tiempo ±0,5 s, calibra con un toque y ponla a pantalla completa en móvil, escritorio o TV.
+        </p>
+        <div class="feature-mock lyrics-mock" aria-hidden="true">
+          <div class="lyrics-options">
+            <span class="is-active" data-en="Synced">Sincronizada</span>
+            <span data-en="Default">Predeterminada</span>
           </div>
-          <p class="mt-4 text-2xl font-extrabold tracking-[-0.04em] text-white">142 h</p>
-          <p class="text-[10px] text-white/50" data-en="listened this month">escuchadas este mes</p>
-          <div class="mt-4 flex gap-2">
-            <img src={withBase('art/argentina.webp')} alt="" class="h-10 w-10 rounded-lg object-cover" />
-            <img src={withBase('art/brasil.webp')} alt="" class="h-10 w-10 rounded-lg object-cover" />
-            <img src={withBase('art/spain.webp')} alt="" class="h-10 w-10 rounded-lg object-cover" />
+          <p class="lyric-line lyric-dim">Se apagan las luces de la ciudad</p>
+          <p class="lyric-line lyric-active">y tu voz vuelve a sonar</p>
+          <p class="lyric-line lyric-dim">como si nadie más estuviera aquí</p>
+          <div class="lyrics-meta">
+            <span class="lyrics-offset">−0.5 s</span>
+            <span class="lyrics-calibrate" data-en="Tap to calibrate">Calibrar con un toque</span>
+            <span class="lyrics-fullscreen" data-en="Full screen">Pantalla completa</span>
           </div>
-        </PhoneFrame>
+        </div>
+      </article>
+
+      <!-- Fila 2: Jams + Mixer + Amigos -->
+      <article class="bento-card bento-span-2 bento-jam" data-reveal>
+        <Spotlight />
+        <span class="bento-kicker" data-en="Jams">Jams</span>
+        <h3 class="bento-title" data-en="Listen together live">Escucha en directo con amigos</h3>
+        <p
+          class="bento-text"
+          data-en="Collaborative queue, floating reactions, invites by QR or link, floating menu and sync across different networks."
+        >
+          Cola colaborativa, reacciones flotantes, invitaciones por QR o enlace, menú flotante y sincronía entre redes distintas.
+        </p>
+        <div class="jam-mock" aria-hidden="true">
+          <div class="jam-avatars">
+            <img src={withBase('art/global.webp')} alt="" />
+            <img src={withBase('art/spain.webp')} alt="" />
+            <img src={withBase('art/brasil.webp')} alt="" />
+            <span>+3</span>
+          </div>
+          <div class="jam-reactions">
+            <span>🔥</span><span>❤️</span><span>🎧</span>
+          </div>
+          <span class="jam-code">JAM · 7K4M-9Q2X</span>
+          <span class="jam-live"><i></i><span data-en="Synced">Sincronizado</span></span>
+        </div>
+      </article>
+
+      <article class="bento-card bento-span-2 bento-mixer" data-reveal>
+        <Spotlight />
+        <span class="bento-kicker" data-en="Mixer">Mixer</span>
+        <h3 class="bento-title" data-en="Build mixes with crossfades">Crea mezclas con fundidos</h3>
+        <p
+          class="bento-text"
+          data-en="Set entry and exit points, choose a curve, preview the whole mix before saving and see the active track lyrics."
+        >
+          Marca entrada y salida, elige la curva, escucha la mezcla completa antes de guardar y mira la letra de la pista activa.
+        </p>
+        <div class="mixer-mock" aria-hidden="true">
+          <div class="mixer-mock-wave">
+            {Array.from({ length: 22 }, (_, index) => <i style={`--h:${22 + ((index * 17) % 68)}%`} />)}
+          </div>
+          <svg class="mixer-mock-curve" viewBox="0 0 220 54" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M2 50 C 55 50, 70 6, 110 6 S 165 50, 218 50" fill="none" stroke="rgba(30,215,96,.9)" stroke-width="2.5" />
+            <path d="M2 6 C 55 6, 70 50, 110 50 S 165 6, 218 6" fill="none" stroke="rgba(124,124,255,.85)" stroke-width="2.5" stroke-dasharray="5 5" />
+          </svg>
+          <div class="mixer-mock-meta">
+            <span>6,5 s</span><span data-en="Equal Power">Equal Power</span><span>0:05 → 3:12</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="bento-card bento-span-2 bento-friends" data-reveal>
+        <Spotlight />
+        <span class="bento-kicker" data-en="Friends">Amigos</span>
+        <h3 class="bento-title" data-en="Share what you love">Comparte lo que suena</h3>
+        <p
+          class="bento-text"
+          data-en="Add friends by code or QR, send invite links, share songs and playlists, build collaborative lists and social mixes."
+        >
+          Añade amigos por código o QR, envía enlaces de invitación, comparte canciones y playlists y crea listas colaborativas y mixes sociales.
+        </p>
+        <div class="friends-mock" aria-hidden="true">
+          <div class="friend-code-card">
+            <span class="friend-code-label" data-en="Your friend code">Tu código de amigo</span>
+            <strong>A1B2-C3D4</strong>
+            <span class="friend-code-copy" data-en="Copy · Share link">Copiar · Compartir enlace</span>
+          </div>
+          <div class="friend-qr">
+            {Array.from({ length: 25 }, (_, i) => <i class={((i * 7) % 5 === 0 || i % 6 === 0) ? 'on' : ''} />)}
+          </div>
+          <div class="friend-avatars">
+            <span>Ana</span><span>Beto</span><span>+2</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Fila 3: dispositivos + personalización -->
+      <article class="bento-card bento-span-3 bento-devices" data-reveal>
+        <Spotlight />
+        <span class="bento-kicker" data-en="Multi-device">Multi-dispositivo</span>
+        <h3 class="bento-title" data-en="Your music follows you to any screen">Tu música te sigue a cualquier pantalla</h3>
+        <p
+          class="bento-text"
+          data-en="Control playback on another phone or PC on your local network, or connect remotely from anywhere with a 6-digit code, QR or link."
+        >
+          Controla la reproducción en otro móvil o PC de tu red local o conéctate en remoto desde cualquier sitio con un código de 6 dígitos, QR o enlace.
+        </p>
+        <div class="devices-mock" aria-hidden="true">
+          <div class="devices-mock-row">
+            <div class="device-chip is-you">
+              <span class="device-dot" />
+              <span class="min-w-0">
+                <strong data-en="You · Phone">Tú · Móvil</strong>
+                <small data-en="Remote control">Mando</small>
+              </span>
+            </div>
+            <div class="device-link"><i /><span>⇄</span><i /></div>
+            <div class="device-chip is-target">
+              <span class="device-dot" />
+              <span class="min-w-0">
+                <strong data-en="Living room TV">TV del salón</strong>
+                <small data-en="Playing now">Suena ahora</small>
+              </span>
+            </div>
+          </div>
+          <div class="device-code-row">
+            <span class="device-code-label" data-en="Link code">Código de enlace</span>
+            <strong>482 913</strong>
+            <span class="device-code-meta" data-en="Local network or remote">Red local o remoto</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="bento-card bento-span-3 bento-custom" data-reveal>
+        <Spotlight />
+        <span class="bento-kicker" data-en="Make it yours">A tu estilo</span>
+        <h3 class="bento-title" data-en="8 themes, 12 languages, animated covers">8 temas, 12 idiomas, portadas animadas</h3>
+        <p
+          class="bento-text"
+          data-en="Switch the whole app's colours instantly, use it in your language and customise artwork with local animated packs or your own uploads."
+        >
+          Cambia los colores de toda la app al instante, úsala en tu idioma y personaliza las portadas con paquetes animados locales o tus propias subidas.
+        </p>
+        <div class="custom-mock" aria-hidden="true">
+          <div class="theme-swatches">
+            {
+              themeSwatches.map((theme) => (
+                <span class="theme-swatch" style={`--sw:${theme.color}`} title={theme.name} />
+              ))
+            }
+          </div>
+          <div class="language-chips">
+            {languages.map((lang, index) => <span class={index === 0 ? 'is-active' : ''}>{lang}</span>)}
+          </div>
+          <div class="cover-mosaic">
+            <img src={withBase('art/global.webp')} alt="" />
+            <img src={withBase('art/UK.webp')} alt="" />
+            <img src={withBase('art/brasil.webp')} alt="" />
+            <span class="cover-count">+{671}</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Fila 4: offline + reproductor + planes -->
+      <article class="bento-card bento-span-2 bento-offline" data-reveal>
+        <Spotlight />
+        <span class="bento-kicker" data-en="Offline">Sin conexión</span>
+        <h3 class="bento-title" data-en="Download and keep listening">Descarga y sigue sonando</h3>
+        <p
+          class="bento-text"
+          data-en="Songs and podcasts available without internet, plus data saver and an offline mode you control."
+        >
+          Canciones y podcasts disponibles sin internet, con ahorro de datos y un modo sin conexión que tú controlas.
+        </p>
+        <div class="offline-mock" aria-hidden="true">
+          <div class="offline-row">
+            <img src={withBase('art/argentina.webp')} alt="" />
+            <span class="min-w-0 flex-1">
+              <strong class="truncate">Sunset Loops</strong>
+              <span class="offline-bar"><i /></span>
+            </span>
+            <span class="offline-done">✓</span>
+          </div>
+          <div class="offline-row">
+            <img src={withBase('art/mexico.webp')} alt="" />
+            <span class="min-w-0 flex-1">
+              <strong class="truncate">Podcast · Episodio 24</strong>
+              <span class="offline-bar"><i style="width:62%" /></span>
+            </span>
+            <span class="text-app-primary-bright">↓</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="bento-card bento-span-2 bento-player" data-reveal>
+        <Spotlight />
+        <span class="bento-kicker" data-en="Player">Reproductor</span>
+        <h3 class="bento-title" data-en="Video, queue and notification controls">Vídeo, cola y controles de notificación</h3>
+        <p
+          class="bento-text"
+          data-en="Song video on the cover, crossfade from 0 to 12 s, swipeable mini player, manual queue and like + playback mode right on the notification."
+        >
+          Vídeo de la canción en la carátula, crossfade de 0 a 12 s, mini reproductor deslizable, cola manual y Me gusta + modo de reproducción en la notificación.
+        </p>
+        <div class="player-mock" aria-hidden="true">
+          <div class="player-mock-bar">
+            <img src={withBase('art/spain.webp')} alt="" />
+            <span class="min-w-0 flex-1 truncate">Midnight Drive</span>
+            <span class="player-mock-icon">♥</span>
+            <span class="player-mock-play">▶</span>
+            <span class="player-mock-icon">⇄</span>
+          </div>
+          <div class="player-mock-note">
+            <span>◀◀</span><span>▶ / ❚❚</span><span>▶▶</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="bento-card bento-span-2 bento-plan" data-reveal>
+        <Spotlight />
+        <span class="bento-kicker" data-en="Free & Premium">Gratis y Premium</span>
+        <h3 class="bento-title" data-en="Start free, go Premium if you want">Empieza gratis, hazte Premium si quieres</h3>
+        <p
+          class="bento-text"
+          data-en="The free plan shows one daily video ad or lets you spend 1 MisCoin to play today. Premium removes ads and unlocks Mixer mixes, Jams and collaborative playlists for 0.99 €/month."
+        >
+          El plan gratuito muestra un anuncio diario o permite gastar 1 MisCoin para reproducir hoy. Premium quita los anuncios y desbloquea mezclas del Mixer, Jams y playlists colaborativas por 0,99 €/mes.
+        </p>
+        <div class="plan-mock" aria-hidden="true">
+          <div class="plan-card">
+            <span class="plan-name" data-en="Free">Gratis</span>
+            <strong>0 €</strong>
+            <small data-en="Daily ad or 1 MisCoin">Anuncio diario o 1 MisCoin</small>
+          </div>
+          <div class="plan-card is-premium">
+            <span class="plan-name">Premium</span>
+            <strong>0,99 €<em>/mes</em></strong>
+            <small data-en="No ads · all features">Sin anuncios · todo desbloqueado</small>
+          </div>
+        </div>
       </article>
     </div>
   </div>

@@ -12,15 +12,21 @@ export const app = {
   name: 'Mis Canciones',
   version: downloads.version,
   description:
-    'Aplicación de música con búsqueda, álbumes, playlists y reproducción.',
+    'Reproductor de música gratis con búsqueda, letras sincronizadas, Jams en vivo, Mixer, amigos y control entre dispositivos.',
   tagline: 'Tu música, gratis y a tu manera',
   valueProposition:
-    'Busca, organiza y escucha tu música sin pagar ni suscribirte.',
+    'Escucha tu música con letras sincronizadas, Jams en vivo, Mixer, amigos y control entre dispositivos. Gratis en Android, Android TV, Android Auto, Windows, Linux y Web.',
   webUrl: 'https://dv-alejandroeh.github.io/MisCanciones/',
   apkUrl: downloads.files.android,
-  platforms: ['Web', 'Android', 'Android TV', 'Windows', 'Linux'],
-  // Prueba social verificable: no inventamos cifras de usuarios.
-  proof: '100% gratis · sin suscripción',
+  platforms: ['Android', 'Android TV', 'Android Auto', 'Windows', 'Linux', 'Web'],
+  // Cifras verificables en la app, no métricas inventadas de usuarios.
+  stats: {
+    themes: 8,
+    languages: 12,
+    animatedCovers: 671,
+    platforms: 6,
+  },
+  proof: 'Gratis para empezar · Premium opcional 0,99 €/mes',
   // Enlaces de comunidad. Déjalos vacíos para mostrar «Próximamente».
   community: {
     discord: 'https://discord.gg/SHzgrYnshb',

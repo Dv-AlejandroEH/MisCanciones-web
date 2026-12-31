@@ -1,0 +1,313 @@
+---
+import { withBase } from '../utils/assets';
+import { app } from '../data/app';
+
+const icon = {
+  android:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M8 7 6.5 4.5M16 7l1.5-2.5M9 12h.01M15 12h.01M9 15c1.6 1.2 4.4 1.2 6 0"/></svg>',
+  tv:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4M7 9l2 2-2 2M12 13h4"/></svg>',
+  car:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 14h16M5 14l1.2-4.2A2 2 0 0 1 8.1 8h7.8a2 2 0 0 1 1.9 1.8L19 14v4h-3v-2H8v2H5v-4Z"/><circle cx="8" cy="14.5" r=".7" fill="currentColor"/><circle cx="16" cy="14.5" r=".7" fill="currentColor"/></svg>',
+  windows:
+    '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4.6 10.7 3.5v7.4H3V4.6Zm8.9-1.2L21 2v8.9h-9.1V3.4ZM3 12.1h7.7v7.4L3 18.4v-6.3Zm8.9 0H21V21l-9.1-1.3v-7.6Z"/></svg>',
+  linux:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2c-2.8 0-4.3 2.6-4.1 6.2-.2 2.1-1.6 3.6-2.4 5.6-.9 2.3.2 5.5 2.9 6.4.9.3 1.7.1 2.4-.4.7.5 1.5.7 2.4.4 2.7-.9 3.8-4.1 2.9-6.4-.8-2-2.2-3.5-2.4-5.6C16.3 4.6 14.8 2 12 2Z"/><path d="M9.5 13.5h5M10 18c1.2.7 2.8.7 4 0"/></svg>',
+  web:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>',
+};
+
+const platforms = [
+  {
+    key: 'android',
+    title: 'Android · móvil y tablet',
+    titleEn: 'Android · phone & tablet',
+    meta: 'APK directo · Android 8.0+',
+    metaEn: 'Direct APK · Android 8.0+',
+    points: [
+      { es: 'Búsqueda por voz y notificación con Me gusta y modo', en: 'Voice search and notification with Like and playback mode' },
+      { es: 'Descargas sin conexión y reproducción en segundo plano', en: 'Offline downloads and background playback' },
+      { es: 'Incluye Android Auto integrado', en: 'Includes built-in Android Auto' },
+    ],
+    accent: '#1ed760',
+  },
+  {
+    key: 'tv',
+    title: 'Android TV / Google TV',
+    titleEn: 'Android TV / Google TV',
+    meta: 'App propia «MisCanciones TV»',
+    metaEn: 'Dedicated “MisCanciones TV” app',
+    points: [
+      { es: 'Interfaz de salón con navegación por mando a distancia', en: 'Living-room interface with remote-control navigation' },
+      { es: 'Letras a pantalla completa con carátula grande', en: 'Full-screen lyrics with large artwork' },
+      { es: 'Inicio de sesión escaneando un QR desde el móvil', en: 'Sign in by scanning a QR from your phone' },
+      { es: 'Actualizaciones propias para TV', en: 'Its own TV updates' },
+    ],
+    accent: '#7c7cff',
+  },
+  {
+    key: 'car',
+    title: 'Android Auto',
+    titleEn: 'Android Auto',
+    meta: 'Integrado en la app de Android',
+    metaEn: 'Built into the Android app',
+    points: [
+      { es: 'Pestañas Cola actual, Recientes, Lo siguiente, Favoritos y Más', en: 'Current queue, Recent, Up next, Favourites and More tabs' },
+      { es: 'Perfiles de artistas y reproducción con la cola del artista', en: 'Artist profiles and playback with the artist queue' },
+      { es: 'Búsqueda por voz del Asistente', en: 'Assistant voice search' },
+    ],
+    accent: '#40a9ff',
+  },
+  {
+    key: 'windows',
+    title: 'Windows 10 y 11',
+    titleEn: 'Windows 10 & 11',
+    meta: 'Instalador .exe · MSI · portable',
+    metaEn: '.exe installer · MSI · portable',
+    points: [
+      { es: 'Panel «RIGHT NOW» con vídeo y letras', en: '“RIGHT NOW” panel with video and lyrics' },
+      { es: 'Letras inmersivas a pantalla completa con Esc para volver', en: 'Immersive full-screen lyrics with Esc to go back' },
+      { es: 'Controles multimedia del sistema y volumen sincronizado', en: 'System media controls and synced volume' },
+    ],
+    accent: '#60a5fa',
+  },
+  {
+    key: 'linux',
+    title: 'Linux',
+    titleEn: 'Linux',
+    meta: 'AppImage · .deb · .rpm · Snap · Flatpak · portable',
+    metaEn: 'AppImage · .deb · .rpm · Snap · Flatpak · portable',
+    points: [
+      { es: 'App nativa con letras inmersivas, vídeo y ecualizador', en: 'Native app with immersive lyrics, video and equalizer' },
+      { es: 'Controles del sistema vía MPRIS', en: 'System controls via MPRIS' },
+      { es: 'Volumen persistente y sincronizado con Windows y Web', en: 'Persistent volume synced with Windows and Web' },
+    ],
+    accent: '#f59e0b',
+  },
+  {
+    key: 'web',
+    title: 'Web · cualquier navegador',
+    titleEn: 'Web · any browser',
+    meta: 'Sin instalar · siempre actualizada',
+    metaEn: 'No install · always up to date',
+    points: [
+      { es: 'Funciona en Windows, macOS, Linux, Android e iOS', en: 'Works on Windows, macOS, Linux, Android and iOS' },
+      { es: 'Misma biblioteca, Jams, Mixer, letras y volumen sincronizado', en: 'Same library, Jams, Mixer, lyrics and synced volume' },
+      { es: 'Controles multimedia del navegador y enlaces compartidos', en: 'Browser media controls and share links' },
+    ],
+    accent: '#a78bfa',
+  },
+];
+---
+
+<section id="dispositivos" class="devices-section">
+  <div class="devices-aurora devices-aurora-a" data-parallax="-0.06" aria-hidden="true"></div>
+  <div class="devices-aurora devices-aurora-b" data-parallax="0.08" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="devices-header" data-reveal>
+      <div class="max-w-3xl">
+        <span class="section-kicker" data-en="Every device you use">Todos tus dispositivos</span>
+        <h2 class="section-title-dark">
+          <span data-en="One app.">Una app.</span><br />
+          <span class="text-app-primary-bright" data-en="Every screen.">Todas tus pantallas.</span>
+        </h2>
+        <p
+          class="section-lead"
+          data-en="Android, Android TV / Google TV, Android Auto, Windows, Linux and Web. Same library, same music and the same experience wherever you press play."
+        >
+          Android, Android TV / Google TV, Android Auto, Windows, Linux y Web. La misma biblioteca, la misma música y la misma experiencia estés donde estés.
+        </p>
+      </div>
+      <div class="devices-count-card" data-reveal>
+        <strong>{app.stats.platforms}</strong>
+        <span data-en="supported platforms">plataformas compatibles</span>
+      </div>
+    </div>
+
+    <!-- Escena de dispositivos -->
+    <div class="devices-stage" data-reveal aria-label="Mis Canciones en móvil, TV, escritorio y coche">
+      <div class="showcase-tv">
+        <div class="showcase-tv-frame">
+          <div class="showcase-tv-screen">
+            <div class="showcase-tv-head">
+              <span>MisCanciones TV</span>
+              <span class="showcase-tv-tag">Android TV</span>
+            </div>
+            <div class="showcase-tv-content">
+              <img src={withBase('art/global.webp')} alt="" />
+              <div class="min-w-0 flex-1">
+                <span class="showcase-kicker" data-en="Now playing">Sonando ahora</span>
+                <strong>Global Hits</strong>
+                <small data-en="Full-screen lyrics · Large artwork">Letras a pantalla completa · Carátula grande</small>
+                <div class="showcase-tv-progress"><i /></div>
+                <div class="showcase-tv-keys">
+                  <span>◀ ▶ ±10 s</span><span>OK</span><span data-en="Back">Atrás</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="showcase-caption">Android TV / Google TV</span>
+      </div>
+
+      <div class="showcase-desktop">
+        <div class="showcase-desktop-bar">
+          <span class="showcase-desktop-dots"><i></i><i></i><i></i></span>
+          <span>Mis Canciones · Windows / Linux / Web</span>
+        </div>
+        <div class="showcase-desktop-body">
+          <div class="showcase-desktop-cover">
+            <img src={withBase('art/spain.webp')} alt="" />
+            <span class="showcase-desktop-video">▶ <span data-en="Video">Vídeo</span></span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <span class="showcase-kicker">RIGHT NOW</span>
+            <strong>Midnight Drive</strong>
+            <small>Neon Coast</small>
+            <div class="showcase-desktop-lyric" data-en="and your voice sounds again">y tu voz vuelve a sonar</div>
+            <div class="showcase-desktop-controls">
+              <span>◀◀</span><span class="is-main">▶</span><span>▶▶</span><span>♥</span>
+            </div>
+          </div>
+        </div>
+        <div class="showcase-desktop-panel">
+          <span data-en="Queue">Cola</span><span data-en="Lyrics">Letras</span><span data-en="Devices">Dispositivos</span>
+        </div>
+        <span class="showcase-caption">Windows · Linux · Web</span>
+      </div>
+
+      <div class="showcase-phone">
+        <div class="showcase-phone-screen">
+          <div class="showcase-phone-notch" />
+          <div class="showcase-phone-status"><span>9:41</span><span>▮▮▮</span></div>
+          <span class="showcase-kicker" data-en="Remote control">Control remoto</span>
+          <strong class="showcase-phone-title" data-en="Living room TV">TV del salón</strong>
+          <div class="showcase-phone-connected"><i /><span data-en="Connected · synced">Conectado · sincronizado</span></div>
+          <div class="showcase-phone-player">
+            <img src={withBase('art/global.webp')} alt="" />
+            <span class="min-w-0 flex-1">
+              <strong class="truncate">Global Hits</strong>
+              <small class="truncate">Midnight Drive</small>
+            </span>
+          </div>
+          <div class="showcase-phone-progress"><i /></div>
+          <div class="showcase-phone-controls"><span>◀◀</span><span class="is-main">▶</span><span>▶▶</span></div>
+          <div class="showcase-phone-code">
+            <span data-en="Link code">Código de enlace</span>
+            <strong>482 913</strong>
+          </div>
+        </div>
+        <span class="showcase-caption">Android</span>
+      </div>
+
+      <div class="showcase-car">
+        <div class="showcase-car-screen">
+          <span class="showcase-kicker">Android Auto</span>
+          <div class="showcase-car-tabs">
+            <span class="is-active" data-en="Queue">Cola</span>
+            <span data-en="Recent">Recientes</span>
+            <span data-en="Up next">Lo siguiente</span>
+            <span data-en="More">Más</span>
+          </div>
+          <div class="showcase-car-row">
+            <img src={withBase('art/brasil.webp')} alt="" />
+            <span class="min-w-0 flex-1 truncate">Brasil Mix</span>
+            <span class="text-app-primary-bright">▸</span>
+          </div>
+          <div class="showcase-car-row">
+            <img src={withBase('art/UK.webp')} alt="" />
+            <span class="min-w-0 flex-1 truncate">UK Charts</span>
+            <span class="text-app-primary-bright">▸</span>
+          </div>
+        </div>
+        <span class="showcase-caption">Android Auto</span>
+      </div>
+    </div>
+
+    <!-- Tarjetas por plataforma -->
+    <div class="platform-grid">
+      {
+        platforms.map((platform, index) => (
+          <article class="platform-card" data-reveal style={`--pc:${platform.accent}`}>
+            <div class="platform-card-head">
+              <span class="platform-card-icon" set:html={icon[platform.key as keyof typeof icon]} />
+              <div class="min-w-0">
+                <h3 data-en={platform.titleEn}>{platform.title}</h3>
+                <span class="platform-card-meta" data-en={platform.metaEn}>{platform.meta}</span>
+              </div>
+              <span class="platform-card-index">0{index + 1}</span>
+            </div>
+            <ul class="platform-card-list">
+              {platform.points.map((point) => (
+                <li>
+                  <span data-en={point.en}>{point.es}</span>
+                </li>
+              ))}
+            </ul>
+            {platform.key === 'tv' && (
+              <a href="#descargas" class="platform-card-link" data-download-jump="android-tv" data-en="Download TV APK ↓">Descargar APK para TV ↓</a>
+            )}
+            {platform.key === 'android' && (
+              <a href="#descargas" class="platform-card-link" data-download-jump="android">
+                <span data-en="Download APK">Descargar APK</span> ↓
+              </a>
+            )}
+            {platform.key === 'web' && (
+              <a href={app.webUrl} target="_blank" rel="noopener" class="platform-card-link" data-en="Open web app ↗">Abrir app web ↗</a>
+            )}
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="device-control-card" data-reveal>
+      <div class="device-control-copy">
+        <span class="section-kicker" data-en="Control between devices">Control entre dispositivos</span>
+        <h3 data-en="Play on one device, control it from another">Suena en un dispositivo, contrólalo desde otro</h3>
+        <p
+          data-en="Pick another phone, PC or TV on your Wi-Fi and move the music there. Away from home? Link them remotely with a 6-digit code, QR or invite link. The queue, position, volume and playback mode stay in sync."
+        >
+          Elige otro móvil, PC o TV de tu Wi‑Fi y lleva allí la música. ¿Estás fuera de casa? Conéctalos en remoto con un código de 6 dígitos, QR o enlace de invitación. La cola, la posición, el volumen y el modo de reproducción se mantienen sincronizados.
+        </p>
+        <ul class="device-control-points">
+          <li data-en="Local network discovery with 6-digit pairing code">Descubrimiento en red local con código de emparejamiento de 6 dígitos</li>
+          <li data-en="Remote connection with code, QR or public link">Conexión remota con código, QR o enlace público</li>
+          <li data-en="Two-way control: change songs, queue, volume, shuffle or repeat">Control bidireccional: cambia canciones, cola, volumen, aleatorio o repetición</li>
+        </ul>
+      </div>
+      <div class="device-control-mock" aria-hidden="true">
+        <div class="control-pair">
+          <div class="control-device">
+            <span class="control-device-icon" set:html={icon.android} />
+            <strong data-en="Your phone">Tu móvil</strong>
+            <small data-en="Remote control">Mando</small>
+          </div>
+          <div class="control-link">
+            <span class="control-link-line" />
+            <span class="control-link-badge">⇄</span>
+            <span class="control-link-line" />
+          </div>
+          <div class="control-device is-target">
+            <span class="control-device-icon" set:html={icon.windows} />
+            <strong data-en="Your PC">Tu PC</strong>
+            <small data-en="Playing now">Suena ahora</small>
+          </div>
+        </div>
+        <div class="control-code">
+          <span data-en="Pairing code">Código de emparejamiento</span>
+          <strong>482 913</strong>
+          <div class="control-code-qr">
+            {Array.from({ length: 36 }, (_, i) => <i class={((i * 5) % 7 < 2 || i % 5 === 0) ? 'on' : ''} />)}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="devices-note" data-reveal>
+      <span data-en="macOS and iOS don't have a native build yet: open the web app in Safari, Chrome or any modern browser.">
+        macOS e iOS aún no tienen app nativa: abre la app web en Safari, Chrome o cualquier navegador moderno.
+      </span>
+    </p>
+  </div>
+</section>

@@ -369,8 +369,9 @@ const siteName = app.name;
           : environment.recommendation;
 
       const localized = (es: string, en: string) => (root.lang === 'en' ? en : es);
-      const tabFor = (id: DownloadId): 'android' | 'windows' | 'linux' | 'web' => {
+      const tabFor = (id: DownloadId): 'android' | 'android-tv' | 'windows' | 'linux' | 'web' => {
         if (id === 'android') return 'android';
+        if (id === 'android-tv') return 'android-tv';
         if (id === 'web') return 'web';
         if (findDownload(id).group === 'mobile') return 'android';
         if (findDownload(id).group === 'windows') return 'windows';
@@ -461,7 +462,10 @@ const siteName = app.name;
         if (detected) {
           let es = 'Sin instalación nativa · usa la web';
           let en = 'No native build · use the web';
-          if (environment.os === 'android') {
+          if (id === 'android-tv') {
+            es = 'Android TV / Google TV · APK';
+            en = 'Android TV / Google TV · APK';
+          } else if (environment.os === 'android') {
             es = 'Android detectado · APK';
             en = 'Android detected · APK';
           } else if (environment.os === 'windows') {
@@ -507,6 +511,7 @@ const siteName = app.name;
             const tabId = tab.dataset.downloadTab ?? 'web';
             activateDownload(tabId);
             if (tabId === 'android') applyRecommendation('android');
+            else if (tabId === 'android-tv') applyRecommendation('android-tv');
             else if (tabId === 'web') applyRecommendation('web');
             else if (tabId === 'windows') applyRecommendation('windows-setup');
             else if (findDownload(recommendedId).group !== 'linux') {
@@ -514,18 +519,20 @@ const siteName = app.name;
             }
           });
         });
-        downloadRoot.querySelectorAll<HTMLElement>('[data-download-jump]').forEach((jump) => {
+        document.querySelectorAll<HTMLElement>('[data-download-jump]').forEach((jump) => {
           jump.addEventListener('click', () => {
             const tabId = jump.dataset.downloadJump ?? 'android';
             activateDownload(tabId);
             applyRecommendation(
               tabId === 'android'
                 ? 'android'
-                : tabId === 'web'
-                  ? 'web'
-                  : tabId === 'windows'
-                    ? 'windows-setup'
-                    : 'appimage',
+                : tabId === 'android-tv'
+                  ? 'android-tv'
+                  : tabId === 'web'
+                    ? 'web'
+                    : tabId === 'windows'
+                      ? 'windows-setup'
+                      : 'appimage',
             );
             downloadRoot.scrollIntoView({
               behavior: reduceMotion ? 'auto' : 'smooth',

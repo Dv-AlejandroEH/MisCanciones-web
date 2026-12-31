@@ -4,9 +4,9 @@ import { app } from '../data/app';
 import { songs } from '../data/songs';
 
 const tips = [
-  { n: '01', text: 'Desliza el crossfade para mezclar la canción A con la B.', en: 'Drag the crossfade to blend track A into track B.' },
-  { n: '02', text: 'Elige otra canción: el cambio se hace en vivo.', en: 'Pick another track: the switch happens live.' },
-  { n: '03', text: 'Pulsa play y escucha: el sonido se genera en tu navegador.', en: 'Press play and listen: the sound is generated in your browser.' },
+  { n: '01', text: 'Arrastra el crossfade para mezclar la canción A con la B, como en la app (0–12 s).', en: 'Drag the crossfade to blend track A into track B, just like in the app (0–12 s).' },
+  { n: '02', text: 'Elige otra canción: el cambio se hace en vivo con crossfade o corte instantáneo.', en: 'Pick another track: the switch happens live with crossfade or an instant cut.' },
+  { n: '03', text: 'Pulsa play y escucha: el sonido se sintetiza en tu navegador, sin descargar audio.', en: 'Press play and listen: the sound is synthesized in your browser, no audio download.' },
 ];
 
 const playIcon =
@@ -27,10 +27,16 @@ const soundOffIcon =
     <div class="demo-grid">
       <div class="demo-copy">
         <div data-reveal>
-          <span class="section-kicker section-kicker-light" data-en="Live demo">Demo en vivo</span>
-          <h2 class="demo-title" data-en="Try it right here.">Pruébalo <span class="pill-accent">aquí mismo.</span></h2>
-          <p class="demo-lead" data-en="A mini player that runs on this page. Blend two tracks, switch songs without a gap and watch the waveform respond.">
-            Un mini-reproductor que funciona en esta misma página. Mezcla dos canciones, cambia de tema sin cortes y mira cómo responde la onda.
+          <span class="section-kicker section-kicker-light" data-en="Live demo · Crossfade">Demo en vivo · Crossfade</span>
+          <h2 class="demo-title">
+            <span data-en="Try the crossfade">Prueba el crossfade</span>
+            <span class="pill-accent" data-en="right here.">aquí mismo.</span>
+          </h2>
+          <p
+            class="demo-lead"
+            data-en="A mini player running on this page. Blend two tracks, switch songs without a gap and watch the waveform respond. The real app adds a Mixer with entry/exit points and crossfades up to 12 s."
+          >
+            Un mini reproductor que funciona en esta misma página. Mezcla dos canciones, cambia de tema sin cortes y mira cómo responde la onda. En la app, el Mixer añade puntos de entrada/salida y fundidos de hasta 12 s.
           </p>
         </div>
 
@@ -45,9 +51,14 @@ const soundOffIcon =
           }
         </ul>
 
-        <a href={appHref(app.apkUrl)} download="MisCanciones.apk" class="cta-dark mt-8 shine" data-smart-download data-magnetic data-en="Start for free →">
-          Empieza gratis →
-        </a>
+        <div class="demo-actions">
+          <a href={appHref(app.apkUrl)} download="MisCanciones.apk" class="cta-dark shine" data-smart-download data-magnetic>
+            <span data-en="Download free">Descargar gratis</span> →
+          </a>
+          <a href={app.webUrl} target="_blank" rel="noopener" class="demo-web-link">
+            <span data-en="Open web app">Abrir app web</span> ↗
+          </a>
+        </div>
       </div>
 
       <div class="mixer" data-mixer data-reveal>

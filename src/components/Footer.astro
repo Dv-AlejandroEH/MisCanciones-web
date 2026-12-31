@@ -7,10 +7,11 @@ const columns = [
     title: 'Producto',
     en: 'Product',
     links: [
-      { label: 'Características', en: 'Features', href: '#caracteristicas' },
+      { label: 'Funciones', en: 'Features', href: '#funciones' },
+      { label: 'Dispositivos', en: 'Devices', href: '#dispositivos' },
       { label: 'Descargas', en: 'Downloads', href: '#descargas' },
-      { label: 'Cómo funciona', en: 'How it works', href: '#como-funciona' },
       { label: 'Demo en vivo', en: 'Live demo', href: '#personalizacion' },
+      { label: 'Preguntas frecuentes', en: 'FAQ', href: '#faq' },
     ],
   },
   {
@@ -60,8 +61,8 @@ const socials = [
           <img src={withBase('logo.png')} alt="" class="h-10 w-10 rounded-xl" />
           <span class="text-base font-extrabold tracking-[-0.03em] text-[#111]">{app.name}</span>
         </a>
-        <p class="mt-4 max-w-xs text-sm leading-relaxed text-[#666]" data-en="Free music player with search, playlists and offline listening.">
-          Reproductor de música gratis con búsqueda, playlists y escucha sin conexión.
+        <p class="mt-4 max-w-xs text-sm leading-relaxed text-[#666]" data-en="Free music player with search, synced lyrics, live Jams, Mixer, friends and multi-device control.">
+          Reproductor de música gratis con búsqueda, letras sincronizadas, Jams en vivo, Mixer, amigos y control entre dispositivos.
         </p>
         <div class="mt-5 flex flex-wrap gap-2" aria-label="Redes sociales (próximamente)">
           {
