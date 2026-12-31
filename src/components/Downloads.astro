@@ -9,11 +9,12 @@ import targzIcon from '../../assets/targz.svg?url';
 import tuxIcon from '../../assets/tux.svg?url';
 import ubuntuIcon from '../../assets/ubuntu.svg?url';
 
-const apkName = 'MisCanciones-1.3.3-android.apk';
+const apkName = 'MisCanciones-2.0.0-android.apk';
 const setupOption = downloadOptions.find((option) => option.id === 'windows-setup')!;
 const appImageOption = downloadOptions.find((option) => option.id === 'appimage')!;
 const appImageCommand = appImageOption.command ?? '';
 
+const androidTvOption = downloadOptions.find((option) => option.id === 'android-tv')!;
 const windowsCards = downloadOptions.filter((option) => option.group === 'windows');
 
 const linuxBadges: Partial<Record<DownloadId, string>> = {
@@ -37,6 +38,8 @@ const tabs = [
 const icons: Record<string, string> = {
   android:
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M8 7 6.5 4.5M16 7l1.5-2.5M9 12h.01M15 12h.01M9 15c1.6 1.2 4.4 1.2 6 0"/></svg>',
+  tv:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4M7 9l2 2-2 2M12 13h4"/></svg>',
   windows:
     '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4.6 10.7 3.5v7.4H3V4.6Zm8.9-1.2L21 2v8.9h-9.1V3.4ZM3 12.1h7.7v7.4L3 18.4v-6.3Zm8.9 0H21V21l-9.1-1.3v-7.6Z"/></svg>',
   linux:
@@ -85,8 +88,8 @@ const copyIcon =
       <div class="max-w-3xl">
         <span class="section-kicker" data-en={`Downloads · v${app.version}`}>Descargas · v{app.version}</span>
         <h2 class="section-title-dark" data-en="Your platform, one click.">Tu plataforma,<br /><span class="text-app-primary-bright">un clic.</span></h2>
-        <p class="downloads-lead" data-en="The same music player for Android, Windows, Linux and your browser. Pick a format and download: no account, no card, no subscription.">
-          El mismo reproductor para Android, Windows, Linux y tu navegador. Elige tu formato y descarga: sin cuenta, sin tarjeta y sin suscripción.
+        <p class="downloads-lead" data-en="The same music player for Android, Android TV, Windows, Linux and your browser. Pick a format and download: no account, no card, no subscription.">
+          El mismo reproductor para Android, Android TV, Windows, Linux y tu navegador. Elige tu formato y descarga: sin cuenta, sin tarjeta y sin suscripción.
         </p>
       </div>
 
@@ -135,7 +138,7 @@ const copyIcon =
               </p>
               <div class="download-actions">
                 <a href={downloads.files.android} download="MisCanciones.apk" class="cta-pill download-primary">
-                  <span aria-hidden="true">↓</span><span data-en="Download APK · 146 MB">Descargar APK · 146 MB</span>
+                  <span aria-hidden="true">↓</span><span data-en="Download APK · 196 MB">Descargar APK · 196 MB</span>
                 </a>
                 <a href={downloads.checksumUrl} target="_blank" rel="noopener" class="download-secondary">
                   <span data-en="Verify SHA-256">Verificar SHA-256</span><span aria-hidden="true">↗</span>
@@ -153,6 +156,33 @@ const copyIcon =
               <span class="download-art-file">{apkName}</span>
             </div>
           </article>
+
+          <div class="download-section-label">
+            <span data-en="Also on your TV">También en tu televisor</span>
+            <span class="download-section-line" aria-hidden="true"></span>
+            <span class="download-section-count">Android TV</span>
+          </div>
+
+          <div class="download-grid">
+            <article class="download-card" data-download-card={androidTvOption.id}>
+              <div class="download-card-head">
+                <span class="download-card-icon" set:html={iconHtml(androidTvOption.icon)} />
+                <span class="download-card-badge">Android TV</span>
+              </div>
+              <h3 data-en={androidTvOption.titleEn}>{androidTvOption.titleEs}</h3>
+              <p data-en={androidTvOption.descriptionEn}>{androidTvOption.descriptionEs}</p>
+              <span class="download-card-file">{androidTvOption.file}</span>
+              <div class="download-card-meta">
+                <span class="download-card-format">{androidTvOption.format}</span>
+                <span>{androidTvOption.size}</span>
+              </div>
+              <div class="download-card-actions">
+                <a href={androidTvOption.href} download={androidTvOption.file} class="download-card-button">
+                  <span data-en="Download">Descargar</span><span aria-hidden="true">↓</span>
+                </a>
+              </div>
+            </article>
+          </div>
 
           <div class="download-alt-row">
             <span data-en="Looking for another platform?">¿Buscas otra plataforma?</span>
@@ -191,7 +221,7 @@ const copyIcon =
               <p data-en={setupOption.featureTextEn}>{setupOption.featureTextEs}</p>
               <div class="download-actions">
                 <a href={setupOption.href} download={setupOption.file} class="cta-pill download-primary">
-                  <span aria-hidden="true">↓</span><span data-en="Download .exe installer · 88 MB">Descargar instalador .exe · 88 MB</span>
+                  <span aria-hidden="true">↓</span><span data-en="Download .exe installer · 114 MB">Descargar instalador .exe · 114 MB</span>
                 </a>
                 <a href={downloads.checksumUrl} target="_blank" rel="noopener" class="download-secondary">
                   <span data-en="Verify SHA-256">Verificar SHA-256</span><span aria-hidden="true">↗</span>

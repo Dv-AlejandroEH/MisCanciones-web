@@ -296,6 +296,7 @@ const siteName = app.name;
       const tabFor = (id: DownloadId): 'android' | 'windows' | 'linux' | 'web' => {
         if (id === 'android') return 'android';
         if (id === 'web') return 'web';
+        if (findDownload(id).group === 'mobile') return 'android';
         if (findDownload(id).group === 'windows') return 'windows';
         return 'linux';
       };
