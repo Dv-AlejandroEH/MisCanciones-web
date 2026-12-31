@@ -18,7 +18,7 @@ export const app = {
     'Busca, organiza y escucha tu música sin pagar ni suscribirte.',
   webUrl: 'https://dv-alejandroeh.github.io/MisCanciones/',
   apkUrl: downloads.files.android,
-  platforms: ['Web', 'Android', 'Windows', 'Linux'],
+  platforms: ['Web', 'Android', 'Android TV', 'Windows', 'Linux'],
   // Prueba social verificable: no inventamos cifras de usuarios.
   proof: '100% gratis · sin suscripción',
   // Enlaces de comunidad. Déjalos vacíos para mostrar «Próximamente».
